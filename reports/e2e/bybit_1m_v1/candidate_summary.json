@@ -1,0 +1,19 @@
+{
+  "by_symbol": {
+    "BNBUSDT": 29484,
+    "BTCUSDT": 30126,
+    "ETHUSDT": 29094
+  },
+  "default_gate_mean_net_r": -0.08316809983314562,
+  "default_gate_win_rate": 0.4127411878840142,
+  "mean_net_r": -0.1005394984378464,
+  "n_candidates": 88704,
+  "n_default_gate_filled_valid": 9277,
+  "n_features_incomplete": 0,
+  "n_filled": 76381,
+  "n_filled_valid": 76381,
+  "n_funding_incomplete": 0,
+  "n_gate_passed_default": 10398,
+  "n_valid": 76381,
+  "win_rate": 0.4035427658710936
+}

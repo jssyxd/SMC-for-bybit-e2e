@@ -1,0 +1,161 @@
+{
+  "config": {
+    "costs": {
+      "funding_interval_hours": 8,
+      "include_funding": true,
+      "maker_fee_rate": 0.0002,
+      "taker_fee_rate": 0.00055,
+      "taker_slippage_bps": 0.0
+    },
+    "data": {
+      "execution_root": "/home/da/iflow/rdagent-crypto-SMC/SMC_v4/data_staging/bybit_1m",
+      "execution_timeframe": "1m",
+      "funding_root": "/home/da/iflow/rdagent-crypto-SMC/SMC_v4/data_staging/bybit_funding",
+      "mark_root": "/home/da/iflow/rdagent-crypto-SMC/SMC_v4/data_staging/bybit_mark",
+      "root": "/home/da/iflow/database/03_governed_lake/v2_parquet_lake/crypto/bybit_perpetuals",
+      "validate": true,
+      "warmup_bars": 120
+    },
+    "gate_tuning": {
+      "c_max_grid": [
+        0.15,
+        0.2,
+        0.25,
+        0.3,
+        0.35
+      ],
+      "enabled": true,
+      "lcb_z": 1.96,
+      "min_trades": 20,
+      "objective": "net_lcb",
+      "selection_split": "train",
+      "u_max_grid": [
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.4,
+        0.45
+      ]
+    },
+    "gates": {
+      "max_drawdown_pct": 0.2,
+      "min_bootstrap_lcb": 0.0,
+      "min_month_cluster_lcb": 0.0,
+      "min_net_expectancy": 0.0,
+      "min_oos_trades": 100,
+      "min_positive_fold_ratio": 0.5,
+      "min_profit_factor": 1.2,
+      "min_sharpe": 0.0,
+      "require_funding_coverage": true,
+      "require_positive_net": true
+    },
+    "model": {
+      "colsample_bytree": 0.8,
+      "enabled": true,
+      "learning_rate": 0.05,
+      "max_depth": 4,
+      "min_child_samples": 50,
+      "min_val_trades": 20,
+      "n_estimators": 150,
+      "num_leaves": 15,
+      "num_threads": 1,
+      "reg_lambda": 1.0,
+      "seed": 0,
+      "subsample": 0.8,
+      "target": "win",
+      "threshold_grid": [
+        0.4,
+        0.45,
+        0.5,
+        0.55,
+        0.6,
+        0.65,
+        0.7
+      ],
+      "threshold_metric": "net_expectancy",
+      "type": "lightgbm_meta_label"
+    },
+    "name": "smc_v4_bybit_e2e",
+    "risk": {
+      "cooldown_bars": 48,
+      "daily_loss_limit_pct": 0.03,
+      "enable_daily_loss_limit": false,
+      "enable_kill_switch": false,
+      "initial_equity": 100000.0,
+      "kill_switch_drawdown_pct": 0.2,
+      "leverage": 3.0,
+      "max_concurrent_positions": 3,
+      "max_loss_streak": 3,
+      "pool_margin": 0.9,
+      "risk_pct": 0.01
+    },
+    "strategy": {
+      "atr_fast": 14,
+      "atr_ratio_max": 2.0,
+      "atr_ratio_min": 0.45,
+      "atr_slow": 50,
+      "baseline_id": "v4_1_frozen",
+      "body_ratio_min": 0.3,
+      "c_max": 0.3,
+      "clv_threshold": 0.35,
+      "ema_fast": 20,
+      "ema_slow": 50,
+      "ema_trend": 96,
+      "entry_offset_atr": 0.2,
+      "max_belief_min": 0.5,
+      "max_pending_bars": 3,
+      "min_score": {
+        "BNBUSDT": 60.0,
+        "BTCUSDT": 60.0,
+        "ETHUSDT": 60.0
+      },
+      "name": "smc_v4",
+      "pullback_mult": 0.5,
+      "sl_atr_mult": 1.5,
+      "sl_floor_pct": 0.005,
+      "tp1_fallback": true,
+      "tp1_fraction": 0.3,
+      "tp1_r": 1.5,
+      "tp2_r": 2.0,
+      "u_max": 0.3,
+      "vol_sma": 20,
+      "vol_spike": 1.3
+    },
+    "universe": {
+      "higher_timeframes": [
+        "1h",
+        "4h"
+      ],
+      "instrument_ids": {
+        "BNBUSDT": "BNBUSDT-LINEAR.BYBIT",
+        "BTCUSDT": "BTCUSDT-LINEAR.BYBIT",
+        "ETHUSDT": "ETHUSDT-LINEAR.BYBIT"
+      },
+      "product": "LINEAR",
+      "symbols": [
+        "BTCUSDT",
+        "ETHUSDT",
+        "BNBUSDT"
+      ],
+      "timeframe": "15m",
+      "venue": "BYBIT"
+    },
+    "version": "0.1.0",
+    "walkforward": {
+      "embargo_bars": 4,
+      "end": "2026-12-24",
+      "label_max_hold_bars": 0,
+      "max_folds": 0,
+      "min_train_samples": 200,
+      "min_val_trades": 20,
+      "purge_bars": 4,
+      "start": "2022-01-01",
+      "step_months": 3,
+      "test_months": 3,
+      "train_months": 18,
+      "val_months": 3
+    }
+  },
+  "config_hash": "c46cf3d42bb3ecc51426238110e12fce7641a98687cdc479709af3e7e324baf8"
+}
