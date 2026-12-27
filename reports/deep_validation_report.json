@@ -1,0 +1,515 @@
+{
+  "bundle_dir": "/home/da/smc_kaggle_stage/smc-v4-bybit-repro-20261227",
+  "checks": [
+    {
+      "details": {
+        "path": "/home/da/smc_kaggle_stage/smc-v4-bybit-repro-20261227"
+      },
+      "id": "bundle_exists",
+      "ok": true
+    },
+    {
+      "details": {
+        "bad_lines": [],
+        "files_checked": 1560,
+        "files_on_disk": 1560,
+        "mismatched": [],
+        "missing": [],
+        "unlisted_count": 0
+      },
+      "id": "bundle_manifest_sha256",
+      "ok": true
+    },
+    {
+      "details": {
+        "missing": []
+      },
+      "id": "canonical_run_artifacts_present",
+      "ok": true
+    },
+    {
+      "details": {
+        "missing": []
+      },
+      "id": "canonical_slices_artifacts_present",
+      "ok": true
+    },
+    {
+      "details": {
+        "errors": []
+      },
+      "id": "data_audit_ok",
+      "ok": true
+    },
+    {
+      "details": {
+        "bars": 9,
+        "execution": 6,
+        "funding": 3
+      },
+      "id": "data_audit_coverage",
+      "ok": true
+    },
+    {
+      "details": {
+        "mismatches": []
+      },
+      "id": "governed_lake_hashes_match_audit",
+      "ok": true
+    },
+    {
+      "details": {
+        "mismatches": []
+      },
+      "id": "governed_lake_row_counts",
+      "ok": true
+    },
+    {
+      "details": {
+        "mismatches": []
+      },
+      "id": "funding_hashes_match_audit",
+      "ok": true
+    },
+    {
+      "details": {
+        "mismatches": []
+      },
+      "id": "funding_row_counts",
+      "ok": true
+    },
+    {
+      "details": {
+        "mismatches": []
+      },
+      "id": "execution_hashes_match_audit",
+      "ok": true
+    },
+    {
+      "details": {
+        "mismatches": []
+      },
+      "id": "execution_row_counts",
+      "ok": true
+    },
+    {
+      "details": {
+        "future": []
+      },
+      "id": "execution_data_before_holdout",
+      "ok": true
+    },
+    {
+      "details": {
+        "future_bars": [],
+        "future_funding": []
+      },
+      "id": "governed_funding_before_holdout",
+      "ok": true
+    },
+    {
+      "details": {
+        "bad": [],
+        "n": 9
+      },
+      "id": "frozen_governed_manifest",
+      "ok": true
+    },
+    {
+      "details": {
+        "counts": {
+          "all_ok": true,
+          "bytes": 491062147043,
+          "files": 4536,
+          "l2": 2265,
+          "l2_parsed": 3,
+          "l2_raw": 2262,
+          "raw_archive_bytes": 389884882005,
+          "rows": 3305311058,
+          "ticks": 2271
+        }
+      },
+      "id": "tick_l2_manifest_all_ok",
+      "ok": true
+    },
+    {
+      "details": {
+        "l2": 2265,
+        "rows": 3305311058,
+        "ticks": 2271
+      },
+      "id": "tick_l2_full_scale_coverage",
+      "ok": true
+    },
+    {
+      "details": {
+        "bad": 0,
+        "n": 4536
+      },
+      "id": "tick_l2_entries_ok",
+      "ok": true
+    },
+    {
+      "details": {
+        "days": 757,
+        "first": "2024-04-01",
+        "last": "2026-12-24"
+      },
+      "id": "tick_l2_span_at_least_two_years",
+      "ok": true
+    },
+    {
+      "details": {
+        "bad": []
+      },
+      "id": "production_files_match_full_manifest_hash",
+      "ok": true
+    },
+    {
+      "details": {
+        "counts": {
+          "all_ok": true,
+          "by_kind": {
+            "1m": 3,
+            "funding": 3,
+            "mark": 3
+          },
+          "files": 9
+        }
+      },
+      "id": "staging_data_manifest_all_ok",
+      "ok": true
+    },
+    {
+      "details": {},
+      "id": "trade_ledgers_required_columns",
+      "ok": true
+    },
+    {
+      "details": {
+        "b0_trades": 10730,
+        "b1_trades": 1871
+      },
+      "id": "trade_ledgers_non_empty",
+      "ok": true
+    },
+    {
+      "details": {
+        "errors": []
+      },
+      "id": "trades_b0_ledger_integrity",
+      "ok": true
+    },
+    {
+      "details": {
+        "errors": []
+      },
+      "id": "trades_b1_ledger_integrity",
+      "ok": true
+    },
+    {
+      "details": {
+        "b0": 10730,
+        "b1": 1871
+      },
+      "id": "b1_trade_count_below_b0",
+      "ok": true
+    },
+    {
+      "details": {
+        "mismatches": []
+      },
+      "id": "summary_metrics_match_trade_csv",
+      "ok": true
+    },
+    {
+      "details": {
+        "mismatches": []
+      },
+      "id": "monthly_slices_reconcile_trade_csv",
+      "ok": true
+    },
+    {
+      "details": {
+        "verdict": "REJECT"
+      },
+      "id": "overall_verdict_is_reject",
+      "ok": true
+    },
+    {
+      "details": {
+        "failed_gates": [
+          "bootstrap_month_lcb",
+          "bootstrap_net_lcb",
+          "max_drawdown_pct",
+          "net_expectancy_positive",
+          "positive_fold_ratio",
+          "profit_factor",
+          "sharpe"
+        ]
+      },
+      "id": "b1_gate_rejection_recorded",
+      "ok": true
+    },
+    {
+      "details": {
+        "failed_gates": [
+          "bootstrap_month_lcb",
+          "bootstrap_net_lcb",
+          "max_drawdown_pct",
+          "net_expectancy_positive",
+          "positive_fold_ratio",
+          "profit_factor",
+          "sharpe"
+        ]
+      },
+      "id": "b0_gate_rejection_recorded",
+      "ok": true
+    },
+    {
+      "details": {
+        "failed_checks": [],
+        "policy_hash": "6c12c63f9a5d294e46c647fc1beeae77e8603d5f52589f47cfba497aee5621b9"
+      },
+      "id": "governance_verdict_pass",
+      "ok": true
+    },
+    {
+      "details": {
+        "spec_holdout_used": false
+      },
+      "id": "governance_holdout_not_used",
+      "ok": true
+    },
+    {
+      "details": {
+        "gov": "6c12c63f9a5d294e46c647fc1beeae77e8603d5f52589f47cfba497aee5621b9",
+        "spec": "6c12c63f9a5d294e46c647fc1beeae77e8603d5f52589f47cfba497aee5621b9"
+      },
+      "id": "protected_policy_hash_unchanged",
+      "ok": true
+    },
+    {
+      "details": {
+        "checks_summary": {},
+        "failed_checks": [],
+        "returncode": 0
+      },
+      "id": "gatekeeper_verify_run_pass",
+      "ok": true
+    },
+    {
+      "details": {
+        "mismatches": []
+      },
+      "id": "frozen_vs_original_metrics_identical",
+      "ok": true
+    },
+    {
+      "details": {
+        "frozen": "5e1a1b51c5a837c3ebfbcfa82d4524c16a8d86c689beeaaeb9d3469da80e193e",
+        "original": "5e1a1b51c5a837c3ebfbcfa82d4524c16a8d86c689beeaaeb9d3469da80e193e"
+      },
+      "id": "frozen_vs_original_config_hash_identical",
+      "ok": true
+    },
+    {
+      "details": {
+        "changed": []
+      },
+      "id": "frozen_vs_original_artifacts_identical",
+      "ok": true
+    },
+    {
+      "details": {
+        "n_folds": 36
+      },
+      "id": "walkforward_36_monthly_slices",
+      "ok": true
+    },
+    {
+      "details": {
+        "n_fallback": 0,
+        "n_selected": 36
+      },
+      "id": "walkforward_no_fallback_selection",
+      "ok": true
+    },
+    {
+      "details": {
+        "nested_dsr": 0.0,
+        "nested_pbo": 0.0
+      },
+      "id": "selection_nested_dsr_pbo_present",
+      "ok": true
+    },
+    {
+      "details": {
+        "outer_dsr": 3.1217073156453168e-06,
+        "outer_pbo": 0.5714285714285714
+      },
+      "id": "selection_outer_dsr_pbo_present",
+      "ok": true
+    },
+    {
+      "details": {
+        "mismatches": []
+      },
+      "id": "dsr_pbo_independently_recomputed",
+      "ok": true
+    },
+    {
+      "details": {
+        "errors": []
+      },
+      "id": "folds_temporal_order_and_before_holdout",
+      "ok": true
+    },
+    {
+      "details": {
+        "errors": []
+      },
+      "id": "selection_cutoff_is_exact_t_minus_2d",
+      "ok": true
+    },
+    {
+      "details": {
+        "errors": []
+      },
+      "id": "selection_windows_weights_and_monthly_is_oos",
+      "ok": true
+    },
+    {
+      "details": {
+        "failed": [],
+        "n": 36
+      },
+      "id": "lookahead_audit_all_pass",
+      "ok": true
+    },
+    {
+      "details": {
+        "errors": []
+      },
+      "id": "slice_params_match_folds_and_grid",
+      "ok": true
+    },
+    {
+      "details": {
+        "mismatches": []
+      },
+      "id": "per_slice_trade_csvs_match_aggregate",
+      "ok": true
+    },
+    {
+      "details": {
+        "importance_rows": 2088,
+        "summary_rows": 36
+      },
+      "id": "slices_model_summary_present",
+      "ok": true
+    },
+    {
+      "details": {
+        "missing": []
+      },
+      "id": "all_36_lightgbm_models_present",
+      "ok": true
+    },
+    {
+      "details": {
+        "errors": []
+      },
+      "id": "all_models_150_trees_58_features",
+      "ok": true
+    },
+    {
+      "details": {
+        "errors": []
+      },
+      "id": "model_manifest_hashes_match",
+      "ok": true
+    },
+    {
+      "details": {
+        "errors": []
+      },
+      "id": "slice_params_model_hashes_match",
+      "ok": true
+    },
+    {
+      "details": {
+        "changed": []
+      },
+      "id": "frozen_vs_original_model_weights_identical",
+      "ok": true
+    },
+    {
+      "details": {
+        "failed": []
+      },
+      "id": "slice_manifest_lookahead_ok",
+      "ok": true
+    },
+    {
+      "details": {
+        "version": "2.0.0rc12"
+      },
+      "id": "nautilus_preflight_pass",
+      "ok": true
+    },
+    {
+      "details": {
+        "n_checks": 11,
+        "n_fixtures": 10,
+        "passed_checks": 11,
+        "passed_fixtures": 10
+      },
+      "id": "nautilus_v5_parity_checks",
+      "ok": true
+    },
+    {
+      "details": {
+        "pass_": true,
+        "report_checks": {
+          "backtest_result_present": true,
+          "fills_recorded": true,
+          "no_bar_execution": true,
+          "pnl_matches_account": true,
+          "rounds_observed": true,
+          "version_pinned": true
+        }
+      },
+      "id": "nautilus_production_report_pass",
+      "ok": true
+    },
+    {
+      "details": {
+        "missing": []
+      },
+      "id": "production_tick_l2_files_present",
+      "ok": true
+    },
+    {
+      "details": {
+        "files": [
+          "costs.json",
+          "gates.json",
+          "holdout.json",
+          "risk.json",
+          "universe.json"
+        ]
+      },
+      "id": "governance_policy_snapshot_present",
+      "ok": true
+    }
+  ],
+  "failed_checks": [],
+  "generated_utc": "2026-12-27T08:09:21.452851+00:00",
+  "n_checks": 61,
+  "n_failed": 0,
+  "n_passed": 61,
+  "ok": true,
+  "run_name": "bybit_1m_monthly_v1_frozen",
+  "schema": "smc_e2e.repro_validation.v1"
+}

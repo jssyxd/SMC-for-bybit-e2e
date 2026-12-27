@@ -1,0 +1,48 @@
+{
+  "files": [
+    {
+      "duplicates": 0,
+      "first_utc": "2026-12-20 00:00:00+00:00",
+      "gap_count": 0,
+      "holdout_cutoff_ms": 1798156800000,
+      "last_close_utc": "2026-12-24 00:00:00+00:00",
+      "ohlc_violations": 0,
+      "ok": true,
+      "requested_coverage_ok": null,
+      "rows": 5760,
+      "sha256": "dc395443d114d54b72a5fd569d1637697263ac21046d54c30b871ae1c868c2d2",
+      "size_bytes": 184659,
+      "symbol": "BNBUSDT"
+    },
+    {
+      "duplicates": 0,
+      "first_utc": "2026-12-20 00:00:00+00:00",
+      "gap_count": 0,
+      "holdout_cutoff_ms": 1798156800000,
+      "last_close_utc": "2026-12-24 00:00:00+00:00",
+      "ohlc_violations": 0,
+      "ok": true,
+      "requested_coverage_ok": null,
+      "rows": 5760,
+      "sha256": "9019f07096025c5daa472aaa55b794f1954b156ed22b77fa32ae64d58fbd098a",
+      "size_bytes": 270170,
+      "symbol": "BTCUSDT"
+    },
+    {
+      "duplicates": 0,
+      "first_utc": "2026-12-20 00:00:00+00:00",
+      "gap_count": 0,
+      "holdout_cutoff_ms": 1798156800000,
+      "last_close_utc": "2026-12-24 00:00:00+00:00",
+      "ohlc_violations": 0,
+      "ok": true,
+      "requested_coverage_ok": null,
+      "rows": 5760,
+      "sha256": "d6c6f3a5793ed17484f9fcfbe2488b484a17916293ca99be2ee18a43810b9acc",
+      "size_bytes": 242567,
+      "symbol": "ETHUSDT"
+    }
+  ],
+  "note": "Real Bybit V5 1m kline sample fetched 2026-12-26; research staging before holdout 2026-12-25; files in data_staging/bybit_1m (gitignored)",
+  "schema": "smc.e2e.bybit_1m_sample_summary.v1"
+}
