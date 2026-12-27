@@ -1,0 +1,15 @@
+{
+  "by_symbol": {
+    "BNBUSDT": 35275,
+    "BTCUSDT": 35932,
+    "ETHUSDT": 35212
+  },
+  "mean_net_r": -0.1168942102339285,
+  "n_candidates": 106419,
+  "n_features_incomplete": 0,
+  "n_filled": 91893,
+  "n_filled_valid": 91893,
+  "n_funding_incomplete": 0,
+  "n_valid": 91893,
+  "win_rate": 0.40349101672597476
+}

@@ -1,0 +1,298 @@
+{
+  "action": "verify-run",
+  "checks": {
+    "b0_fold_ratio_matches": true,
+    "b0_funding_incomplete_matches": true,
+    "b0_metrics_match_trades": true,
+    "b0_required_columns": true,
+    "b0_verdict_matches_independent": true,
+    "b1_fold_ratio_matches": true,
+    "b1_funding_incomplete_matches": true,
+    "b1_metrics_match_trades": true,
+    "b1_required_columns": true,
+    "b1_verdict_matches_independent": true,
+    "config_baseline_allowed": true,
+    "config_c_max_within_policy": true,
+    "config_costs_match_policy": true,
+    "config_embargo_bars_policy": true,
+    "config_gate_tuning_matches_policy": true,
+    "config_gates_match_policy": true,
+    "config_hash_recomputed": true,
+    "config_label_max_hold_bars_policy": true,
+    "config_purge_bars_policy": true,
+    "config_risk_matches_policy": true,
+    "config_step_equals_test_months": true,
+    "config_strategy_frozen_matches_policy": true,
+    "config_strategy_no_unknown_keys": true,
+    "config_u_max_within_policy": true,
+    "config_universe_matches_policy": true,
+    "data_audit_covers_universe": true,
+    "data_audit_funding_covers_universe": true,
+    "data_audit_ok": true,
+    "data_before_holdout": true,
+    "data_file_sha256": true,
+    "folds_gate_in_policy_grid": true,
+    "folds_test_before_holdout": true,
+    "holdout_walkforward_end": true,
+    "manifest_config_hash": true,
+    "manifest_overall_verdict": true,
+    "manifest_verified": true,
+    "overall_verdict_consistent": true,
+    "required_artifacts_present": true,
+    "run_dir_exists": true,
+    "spec_config_hash_format": true,
+    "spec_config_hash_matches_run": true,
+    "spec_date_fields_valid": true,
+    "spec_experiment_id": true,
+    "spec_holdout_used_false": true,
+    "spec_mode": true,
+    "spec_no_unknown_keys": true,
+    "spec_order_data_start": true,
+    "spec_order_test_start": true,
+    "spec_policy_hash": true,
+    "spec_policy_version": true,
+    "spec_protected_costs": true,
+    "spec_protected_gate_tuning": true,
+    "spec_protected_gates": true,
+    "spec_protected_risk": true,
+    "spec_protected_universe": true,
+    "spec_research_before_holdout": true,
+    "spec_schema": true,
+    "spec_strategy_overrides": true,
+    "spec_timeframe": true,
+    "spec_trial_count": true,
+    "summary_config_hash": true
+  },
+  "details": {
+    "b0": {
+      "columns": [
+        "fold",
+        "symbol",
+        "direction",
+        "signal_ts_ms",
+        "entry_ts_ms",
+        "exit_ts_ms",
+        "entry_px",
+        "qty_total",
+        "sl",
+        "tp1",
+        "tp2",
+        "sl_dist",
+        "atr_signal",
+        "score",
+        "u",
+        "c",
+        "gross_pnl",
+        "fees",
+        "funding",
+        "net_pnl",
+        "r_net",
+        "win",
+        "outcome",
+        "legs",
+        "holding_bars",
+        "params_hash",
+        "boundary_close",
+        "funding_complete"
+      ],
+      "gate_checks": {
+        "bootstrap_month_lcb": false,
+        "bootstrap_net_lcb": false,
+        "funding_complete": true,
+        "max_drawdown_pct": false,
+        "min_oos_trades": true,
+        "net_expectancy_positive": false,
+        "positive_fold_ratio": false,
+        "profit_factor": false,
+        "sharpe": false
+      },
+      "gate_details": {
+        "bootstrap_month_lcb": {
+          "threshold": 0.0,
+          "value": -17.06427164297855
+        },
+        "bootstrap_net_lcb": {
+          "method": "independent_stdlib_block_bootstrap(block=5,n=1000,seed=0)",
+          "threshold": 0.0,
+          "value": -14.69546159924692
+        },
+        "funding_complete": {
+          "column_present": true,
+          "missing_or_unparsable": 0,
+          "threshold": 0,
+          "value": 0
+        },
+        "max_drawdown_pct": {
+          "threshold": 0.2,
+          "value": 0.998923220757565
+        },
+        "min_oos_trades": {
+          "threshold": 100,
+          "value": 9805
+        },
+        "net_expectancy_positive": {
+          "net_pnl": -99892.32207575646,
+          "threshold": 0.0,
+          "value": -10.187896183147013
+        },
+        "positive_fold_ratio": {
+          "active": 13,
+          "positive": 1,
+          "threshold": 0.5,
+          "value": 0.07692307692307693
+        },
+        "profit_factor": {
+          "threshold": 1.2,
+          "value": 0.8476635274852206
+        },
+        "sharpe": {
+          "threshold": 0.0,
+          "value": -1.9325981913803731
+        }
+      },
+      "independent_pass": false,
+      "metrics": {
+        "avg_r": -0.09484786655624605,
+        "bootstrap_month_lcb": -17.06427164297855,
+        "bootstrap_net_lcb": -14.69546159924692,
+        "fees": 107723.22385146501,
+        "final_equity": 107.67792424354411,
+        "funding": 823.2462242919171,
+        "gross_pnl": 8654.148000000467,
+        "max_consec_losses": 19,
+        "max_drawdown": 99892.3220757565,
+        "max_drawdown_pct": 0.998923220757565,
+        "net_expectancy": -10.187896183147013,
+        "net_pnl": -99892.32207575646,
+        "profit_factor": 0.8476635274852206,
+        "sharpe": -1.9325981913803731,
+        "total_return_pct": -99.89232207575645,
+        "trades": 9805,
+        "win_rate": 0.39989801121876595,
+        "wins": 3921
+      }
+    },
+    "b1": {
+      "columns": [
+        "fold",
+        "symbol",
+        "direction",
+        "signal_ts_ms",
+        "entry_ts_ms",
+        "exit_ts_ms",
+        "entry_px",
+        "qty_total",
+        "sl",
+        "tp1",
+        "tp2",
+        "sl_dist",
+        "atr_signal",
+        "score",
+        "u",
+        "c",
+        "gross_pnl",
+        "fees",
+        "funding",
+        "net_pnl",
+        "r_net",
+        "win",
+        "outcome",
+        "legs",
+        "holding_bars",
+        "params_hash",
+        "boundary_close",
+        "funding_complete"
+      ],
+      "gate_checks": {
+        "bootstrap_month_lcb": false,
+        "bootstrap_net_lcb": false,
+        "funding_complete": true,
+        "max_drawdown_pct": false,
+        "min_oos_trades": true,
+        "net_expectancy_positive": false,
+        "positive_fold_ratio": false,
+        "profit_factor": false,
+        "sharpe": false
+      },
+      "gate_details": {
+        "bootstrap_month_lcb": {
+          "threshold": 0.0,
+          "value": -60.49465395624512
+        },
+        "bootstrap_net_lcb": {
+          "method": "independent_stdlib_block_bootstrap(block=5,n=1000,seed=0)",
+          "threshold": 0.0,
+          "value": -55.601569491069526
+        },
+        "funding_complete": {
+          "column_present": true,
+          "missing_or_unparsable": 0,
+          "threshold": 0,
+          "value": 0
+        },
+        "max_drawdown_pct": {
+          "threshold": 0.2,
+          "value": 0.863511924377785
+        },
+        "min_oos_trades": {
+          "threshold": 100,
+          "value": 2383
+        },
+        "net_expectancy_positive": {
+          "net_pnl": -83038.78351632986,
+          "threshold": 0.0,
+          "value": -34.846321240591635
+        },
+        "positive_fold_ratio": {
+          "active": 13,
+          "positive": 5,
+          "threshold": 0.5,
+          "value": 0.38461538461538464
+        },
+        "profit_factor": {
+          "threshold": 1.2,
+          "value": 0.8602152516358185
+        },
+        "sharpe": {
+          "threshold": 0.0,
+          "value": -1.9987734806706772
+        }
+      },
+      "independent_pass": false,
+      "metrics": {
+        "avg_r": -0.08552486173011865,
+        "bootstrap_month_lcb": -60.49465395624512,
+        "bootstrap_net_lcb": -55.601569491069526,
+        "fees": 94940.195347325,
+        "final_equity": 16961.21648367014,
+        "funding": 1497.895869004822,
+        "gross_pnl": 13399.307699999978,
+        "max_consec_losses": 19,
+        "max_drawdown": 89040.2853545586,
+        "max_drawdown_pct": 0.863511924377785,
+        "net_expectancy": -34.846321240591635,
+        "net_pnl": -83038.78351632986,
+        "profit_factor": 0.8602152516358185,
+        "sharpe": -1.9987734806706772,
+        "total_return_pct": -83.03878351632986,
+        "trades": 2383,
+        "win_rate": 0.4020142677297524,
+        "wins": 958
+      }
+    },
+    "config_hash": "e13f264635dd3d39d727d23a41fdf0fd2cf3e28ca47a5fa31b33168da7254cd3",
+    "holdout_id": "H1_2026-12-25_2027-12-24",
+    "mode": "research",
+    "overall_verdict": "REJECT",
+    "policy_hash": "3df71c242deac8b0658342ba2a30c3c19c4fd815788f0edc5e3045403702a988",
+    "run_dir": "/home/da/iflow/rdagent-crypto-SMC/SMC_v4/reports/e2e/bybit_v1_v5_gov",
+    "spec_experiment_id": "smc_v4_bybit_e2e:e13f264635dd3d39"
+  },
+  "failed_checks": [],
+  "generated_utc": "2026-12-26T16:05:02.451358+00:00",
+  "pass": true,
+  "policy_hash": "3df71c242deac8b0658342ba2a30c3c19c4fd815788f0edc5e3045403702a988",
+  "policy_version": "v1",
+  "schema": "smc.governance.verdict.v1",
+  "verdict_sha256": "0961ef3920ebec21d3a7d997462d73c8f58b0c5e203b021d754933ecece4bcfc"
+}
