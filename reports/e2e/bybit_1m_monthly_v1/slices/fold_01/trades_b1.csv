@@ -1,0 +1,1 @@
+fold,symbol,direction,signal_ts_ms,entry_ts_ms,exit_ts_ms,entry_px,qty_total,sl,tp1,tp2,sl_dist,atr_signal,score,u,c,gross_pnl,fees,funding,net_pnl,r_net,win,outcome,legs,holding_bars,params_hash,boundary_close,funding_complete
