@@ -1,0 +1,14 @@
+# Live strategy is deployed against NautilusTrader 1.221.x.
+# The reproduction suite in this repo is validated on 1.219.0.
+nautilus_trader==1.219.0
+pandas>=2.2
+polars>=1.0
+pyarrow>=15
+numpy>=1.26
+requests>=2.31
+
+# SMC v4 Bybit E2E (smc_e2e/) — pure pandas/numpy backtester, no polars/nautilus needed
+lightgbm>=4.0
+scipy>=1.10
+pyyaml>=6.0
+pytest>=8.0
