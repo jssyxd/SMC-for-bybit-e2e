@@ -1,0 +1,80 @@
+[
+ {
+  "loop": 0,
+  "ic_blocks": [
+   {
+    "IC": "np.float64(-0.10111333761114542)",
+    "ICIR": "np.float64(-0.16894954572795837)",
+    "RankIC": "np.float64(-0.10048896148995132)",
+    "RankICIR": "np.float64(-0.178114285872417)"
+   },
+   {
+    "IC": "np.float64(0.003097599761014949)",
+    "ICIR": "np.float64(0.005193824777096415)",
+    "RankIC": "np.float64(0.015440436435115952)",
+    "RankICIR": "np.float64(0.027091591809040173)"
+   },
+   {
+    "IC": "np.float64(0.003097599761014949)",
+    "ICIR": "np.float64(0.005193824777096415)",
+    "RankIC": "np.float64(0.015440436435115952)",
+    "RankICIR": "np.float64(0.027091591809040173)"
+   },
+   {
+    "IC": "np.float64(0.003097599761014949)",
+    "ICIR": "np.float64(0.005193824777096415)",
+    "RankIC": "np.float64(0.015440436435115952)",
+    "RankICIR": "np.float64(0.027091591809040173)"
+   }
+  ],
+  "n_ic_blocks": 4,
+  "n_feature_tables": 4,
+  "n_expressions_last": 20
+ },
+ {
+  "loop": 1,
+  "ic_blocks": [
+   {
+    "IC": "np.float64(0.03092322887035639)",
+    "ICIR": "np.float64(0.050167131141511945)",
+    "RankIC": "np.float64(0.034910720520804434)",
+    "RankICIR": "np.float64(0.0589285843100516)"
+   },
+   {
+    "IC": "np.float64(0.03092322887035639)",
+    "ICIR": "np.float64(0.050167131141511945)",
+    "RankIC": "np.float64(0.034910720520804434)",
+    "RankICIR": "np.float64(0.0589285843100516)"
+   },
+   {
+    "IC": "np.float64(0.03092322887035639)",
+    "ICIR": "np.float64(0.050167131141511945)",
+    "RankIC": "np.float64(0.034910720520804434)",
+    "RankICIR": "np.float64(0.0589285843100516)"
+   },
+   {
+    "IC": "np.float64(0.03092322887035639)",
+    "ICIR": "np.float64(0.050167131141511945)",
+    "RankIC": "np.float64(0.034910720520804434)",
+    "RankICIR": "np.float64(0.0589285843100516)"
+   }
+  ],
+  "n_ic_blocks": 4,
+  "n_feature_tables": 2,
+  "n_expressions_last": 20
+ },
+ {
+  "loop": 2,
+  "ic_blocks": [
+   {
+    "IC": "np.float64(0.03719728855545167)",
+    "ICIR": "np.float64(0.06145161515388604)",
+    "RankIC": "np.float64(0.052334513355036354)",
+    "RankICIR": "np.float64(0.08900881522411783)"
+   }
+  ],
+  "n_ic_blocks": 1,
+  "n_feature_tables": 2,
+  "n_expressions_last": 20
+ }
+]
