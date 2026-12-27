@@ -154,17 +154,24 @@ polars、nautilus_trader 或任何 LLM 调用。原有 OKX v4/v5 代码保留为
       36 切片参数/逐笔交易 CSV/LightGBM 权重 + production L2/tick + Nautilus 报告 +
       `MANIFEST.sha256`）；配套 notebook：
       `https://www.kaggle.com/code/opclown1/smc-v4-bybit-repro`。测试 **75 passed**。
-    - 滚动夏普优化（2026-12-27）：按工作区 `autoresearch` 协议（固定冻结数据/成本/
-      36 fold walk-forward）把 meta-label 从 `target: win` 改为
-      `target: net_r`（Huber，`huber_alpha=0.5`，`learning_rate=0.03`，
-      `n_estimators=250`），并向候选矩阵加入方向对齐 funding 特征
-      `dir_funding_rate_latest`、`dir_funding_rate_mean_24h`。主指标
-      `rolling_sharpe_2m`（B1，2026-11..2026-12）由 **12.487 → 19.971**
-      （16 笔，净 +2,785.99，PF 3.797，胜率 68.8%，maxDD 0.48%），达到 `>=2.0`；
-      但全 36 fold OOS 仍为负（Sharpe **-2.068**，净 **-75,281.30**，verdict
-      **REJECT**）。这是稀疏 2 个月窗口上的研究结果，不宣称存在稳定实盘 alpha。
+    - 滚动夏普与全样本 OOS 优化（2026-12-27）：按工作区 `autoresearch` 协议（固定
+      冻结数据/成本/36 fold walk-forward）把 meta-label 改为 `target: net_r`
+      （Huber，`huber_alpha=0.25`，`learning_rate=0.03`，`n_estimators=250`），
+      加入方向对齐 funding 特征 `dir_funding_rate_latest`、
+      `dir_funding_rate_mean_24h`，并启用 fail-closed **validation LCB gate**
+      （`min_val_trades=15`，要求验证折 `mean(net_r) - 1.96*SE > 0`，否则该折不交易）。
+      结果：近 2 个月 `rolling_sharpe_2m` 由 **12.487 → 26.472**（8 笔，净
+      +10,166.38，PF 5.267，胜率 75.0%，maxDD 1.30%）；全 36 fold OOS 也转正并
+      **PASS**：155 笔，净 **+34,643.50**，Sharpe **+3.759**，PF **1.419**，
+      胜率 52.26%，maxDD 8.03%，bootstrap net/month LCB 均为正。此前无 LCB gate 的
+      版本虽有 2m Sharpe 19.971，但全样本为负（-75,281.30 / REJECT）；v8 的 LCB +
+      alpha=0.5 版本为 +19,037.38 / PASS；最终 v9 同时提升两项。近 2m 仅 8 笔，
+      仍属稀疏窗口研究结果，不宣称无条件实盘 alpha。
       策略说明见 [`docs/STRATEGY_OVERVIEW.md`](docs/STRATEGY_OVERVIEW.md)，按时间/
       市场状态滚动调优规范见 [`docs/RDAGENT_TUNING_SPEC.md`](docs/RDAGENT_TUNING_SPEC.md)，
+      VPS 实盘（Bybit Demo）部署说明、旧 SMC v5 与 run #9 参数差异见
+      [`docs/LIVE_DEPLOYMENT_RUN9.md`](docs/LIVE_DEPLOYMENT_RUN9.md)（systemd
+      `smc-v4-live.service`，NautilusTrader 1.221，模型 `deploy/live_run9/`）。
       本工作区完整开发对话（含命令、工具调用与结果）见
       [`docs/DEVELOPMENT_CONVERSATION.html`](docs/DEVELOPMENT_CONVERSATION.html)。
 

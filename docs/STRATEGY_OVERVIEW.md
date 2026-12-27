@@ -75,7 +75,7 @@ model:
   type: lightgbm_meta_label
   target: net_r                 # 连续 net-R 回归；可选 win 二分类
   regression_objective: huber
-  huber_alpha: 0.5
+  huber_alpha: 0.25
   num_leaves: 15
   max_depth: 4
   learning_rate: 0.03
@@ -84,15 +84,19 @@ model:
   subsample: 0.8
   colsample_bytree: 0.8
   reg_lambda: 1.0
-  min_val_trades: 20
+  min_val_trades: 15
   threshold_metric: net_expectancy
+  min_val_lcb: 0.0              # 验证折 LCB (mean - 1.96*SE) 必须 > 0，否则该折不交易
+  val_lcb_z: 1.96
   seed: 0
   num_threads: 1
 ```
 
 - `target: net_r` 对应“每笔信号的路径感知净 R”回归；Huber 目标降低极端尾部影响。
 - 验证折上只对预测分数做确定性分位数网格（`0.50..0.995`，100 个点），在满足
-  `min_val_trades=20` 的候选中选验证平均 net-R 最大的阈值；测试折永不参与拟合/选阈。
+  `min_val_trades=15` 且验证 `mean(net_r) - 1.96*SE > 0` 的候选中选验证平均 net-R
+  最大的阈值；若没有候选通过 LCB gate，则该 fold fail-closed 不下单。测试折永不参与
+  拟合/选阈。LCB gate 过滤验证集噪声/负期望 fold，避免全样本手续费拖累。
 - 每个 fold 从零训练独立模型并发布不可变版本；不 warm-start，避免记住旧分布。
 - `target: win` 二分类路径保留用于对照和历史复现。
 
@@ -122,27 +126,33 @@ model:
 确定性 seed、单线程 LightGBM。主指标 `rolling_sharpe_2m` 为 B1 在最后两个测试月
 （2026-11、2026-12）按 `round_metrics` 计算的年化日已实现 Sharpe。
 
-| 配置 | `rolling_sharpe_2m` | 2m 交易数 | 2m 净 PnL | 2m PF | 2m 胜率 | 2m maxDD | 全样本 Sharpe | 全样本净 PnL |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 基线（`target: win`） | 12.487 | 9 | +1,833.54 | 3.371 | 66.7% | 0.33% | -1.398 | -68,419.85 |
-| 当前（`target: net_r` + signed funding） | **19.971** | 16 | +2,785.99 | 3.797 | 68.8% | 0.48% | -2.068 | -75,281.30 |
+| 配置 | `rolling_sharpe_2m` | 2m 交易数 | 2m 净 PnL | 2m PF | 2m 胜率 | 2m maxDD | 全样本 Sharpe | 全样本净 PnL | 全样本 verdict |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 基线（`target: win`） | 12.487 | 9 | +1,833.54 | 3.371 | 66.7% | 0.33% | -1.398 | -68,419.85 | REJECT |
+| 中间版（net_r Huber alpha=0.5 + signed funding） | 19.971 | 16 | +2,785.99 | 3.797 | 68.8% | 0.48% | -2.068 | -75,281.30 | REJECT |
+| 中间版（+ validation LCB, mt=30） | 18.248 | 14 | +12,234.89 | 3.801 | 71.4% | 2.22% | +2.544 | +19,037.38 | REJECT（仅 bootstrap LCB） |
+| **当前（Huber alpha=0.25 + validation LCB, mt=15）** | **26.472** | **8** | **+10,166.38** | **5.267** | **75.0%** | **1.30%** | **+3.759** | **+34,643.50** | **PASS** |
 
 当前配置的保留改动：
 
 1. `MetaLabelBundle` 支持 `target=net_r` 的 Huber 回归 arm 与验证分位数阈值选择；
-2. `learning_rate=0.03`、`n_estimators=250`；
-3. 候选矩阵新增两个方向对齐 funding 特征。
+2. Huber `alpha=0.25`、`learning_rate=0.03`、`n_estimators=250`；
+3. 候选矩阵新增两个方向对齐 funding 特征；
+4. 回归阈值选择加入 fail-closed validation LCB gate（`min_val_trades=15`，
+   `mean(net_r) - 1.96*SE > 0`，否则该 fold 不交易）。
 
 **诚实结论与风险**：
 
-- 主指标 `rolling_sharpe_2m=19.971` 已超过目标 `>=2.0`，但最后两个月仅有 **16 笔**
-  交易，属于稀疏窗口。
-- 全样本 36 fold 的 B1 仍为负：Sharpe `-2.068`、净 PnL `-75,281.30`、
-  `verdict.pass=false`（REJECT）。这说明 2 个月指标改善不等于存在稳定正 alpha，
-  不能据此宣称实盘有效。
-- 已被拒绝的方向：recency-weighted 训练、验证 LCB 阈值、多 seed 集成、更多正则化、
-  多种 signed HTF/EMA/momentum/micro 特征、funding carry/abs 特征、阈值网格变体等；
-  详细记录见 `docs/session_logs` 与开发对话 HTML。
+- 主指标 `rolling_sharpe_2m=26.472` 已超过目标 `>=2.0`，全 36 fold OOS 净
+  PnL `+34,643.50`、Sharpe `3.759`、PF `1.419`、155 笔、胜率 `52.3%`、
+  maxDD `8.03%`，`verdict.pass=true`（PASS）。
+- 但最后两个月仅有 **8 笔**交易，属于稀疏窗口；全样本 155 笔也仍应视为研究结果，
+  不能仅凭历史回测宣称未来实盘收益。`min_val_trades` 在 8–15 的验证折区间稳定
+  得到相同阈值，但继续针对 2m 窗口搜索仍有 overfit 风险。
+- 已被拒绝的方向：recency-weighted 训练、多 seed 集成、Huber alpha 0.1/0.15/0.2/
+  0.3/0.4 中除 0.25 外的更差取舍、alpha=0.5 旧版、非常低 LCB z（0.5–1.28）、
+  多种 signed HTF/EMA/momentum/micro 特征、funding carry/abs 特征等；详细记录见
+  `docs/session_logs` 与开发对话 HTML。
 
 ## 5. 复现入口
 

@@ -35,6 +35,34 @@ REDACTIONS: list[tuple[re.Pattern[str], str]] = [
         ),
         r"\1\2\3[REDACTED]\3",
     ),
+    # Deployment paste format: unmatched opening quote after password=
+    (re.compile(r"(?i)\b(password|passwd)\s*=\s*['\"]?[^\s'\"]+"), r"\1=[REDACTED]"),
+    # Chinese Bybit demo key labels followed by the value on the next line.
+    (
+        re.compile(r"(?i)(API\s*密钥(?:密码)?\s*[:=]?\s*\n\s*)([A-Za-z0-9._-]{8,})"),
+        r"\1[REDACTED]",
+    ),
+    # Bybit adapter logs its API key; redact the key in that sentence.
+    (
+        re.compile(r"(?i)(API key\s+)([A-Za-z0-9._-]{8,})(\s+has trading permissions)"),
+        r"\1[REDACTED]\3",
+    ),
+    # Password mentioned in prose/backticks (e.g. "password `...`").
+    (
+        re.compile(r"(?i)(password[^\n]{0,40}?`)(?!\[REDACTED)([^`\n]{6,})(`)"),
+        r"\1[REDACTED]\3",
+    ),
+    # Generic password-like tokens: capitalized word + 4 digits + optional punctuation
+    # (e.g. the VPS password pasted in the deployment note).
+    (
+        re.compile(r"\b[A-Z][A-Za-z]{2,}\d{4}[.!@#$%^&*_-]?\b"),
+        "[REDACTED:password-like]",
+    ),
+    # Generic mixed-case 18/36-char tokens (Bybit demo keys/secrets, random IDs).
+    (
+        re.compile(r"\b(?:[A-Za-z0-9]{18}|[A-Za-z0-9]{36})\b"),
+        lambda m: "[REDACTED:token]" if any(c.islower() for c in m.group(0)) and any(c.isupper() for c in m.group(0)) else m.group(0),
+    ),
     (
         re.compile(
             r"-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----"

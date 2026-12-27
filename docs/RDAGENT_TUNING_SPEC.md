@@ -142,20 +142,24 @@ selection_validation:
   5. 保留实验在 keep 时提交（或保留 worktree diff）；notes 记录已拒绝方向，避免
      重复搜索。
 
-### 当前已接受的改动链（run #1 → #7）
+### 当前已接受的改动链（run #1 → #9）
 
 | run | 改动 | `rolling_sharpe_2m` | 全样本 Sharpe | 结论 |
 |---|---|---:|---:|---|
 | #1 | 基线（win 二分类） | 12.487 | -1.398 | baseline |
 | #5 | net-R Huber + 验证分位数阈值 | 15.140 | -1.700 | keep |
 | #6 | lr 0.05→0.03，树 150→250 | 16.410 | -1.892 | keep |
-| #7 | 加 `dir_funding_rate_latest/mean_24h` | **19.971** | -2.068 | keep（当前） |
+| #7 | 加 `dir_funding_rate_latest/mean_24h` | 19.971 | -2.068 | keep（过渡） |
+| #8 | 加入 validation LCB gate（alpha=0.5，min_val_trades=30） | 18.248 | +2.544（净 +19,037） | keep（全样本转正） |
+| #9 | Huber alpha 0.25 + LCB gate（min_val_trades=15） | **26.472** | **+3.759（净 +34,643）** | **keep（当前，全样本 PASS）** |
 
-已 reject 方向包括：recency-weighted LightGBM、验证 LCB 阈值、3-seed 集成、
-多组 signed HTF/EMA/momentum/micro 特征、funding carry/abs 特征、不同阈值网格与
-min_val_trades、更强正则化、top-k 特征子集、lr 0.02/更多树等。保持在当前配置的
-原因是它在主指标上更好；但全样本仍 REJECT，后续若继续优化，必须优先寻找
-“保持近 2m 达标且改善全 36 fold 稳健性”的改动，而不是只追 sparse 2m 分数。
+当前 #9：全 36 fold OOS 155 笔、胜率 52.3%、净 +34,643.50、PF 1.419、maxDD 8.03%、
+Sharpe 3.759，`verdict.pass=true`；近 2 个月 8 笔、净 +10,166.38、PF 5.267、
+胜率 75.0%、maxDD 1.30%、Sharpe 26.472。低 LCB z（0.5–1.28）、recency-weighted
+LightGBM、3-seed 集成、alpha 0.1/0.15/0.2/0.3/0.4 的其它折衷、多种 signed
+HTF/EMA/momentum/micro 特征、funding carry/abs 特征与阈值网格变体均被屏幕拒绝或
+只保留更差取舍。近 2m 仅 8 笔是稀疏窗口，继续只针对该窗口搜索有 overfit 风险；
+后续改动应同时保持全样本 PASS 与 2m Sharpe 高。
 
 ## 6. 校验与复现检查清单
 

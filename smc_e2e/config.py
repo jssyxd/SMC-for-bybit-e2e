@@ -161,6 +161,11 @@ class ModelConfig:
     threshold_grid: tuple[float, ...] = (0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70)
     min_val_trades: int = 20
     threshold_metric: str = "net_expectancy"
+    # Optional fail-closed validation gate for the net-R regression arm:
+    # require validation net_r mean - val_lcb_z * SE >= min_val_lcb (0.0 =
+    # require the weighted validation edge to be statistically positive).
+    min_val_lcb: float | None = None
+    val_lcb_z: float = 1.96
     seed: int = 0
     num_threads: int = 1
 
@@ -493,6 +498,12 @@ def validate_config(cfg: E2EConfig) -> None:
         raise ValueError("model.target must be win or net_r")
     if cfg.model.target == "net_r" and cfg.model.regression_objective not in ("huber", "regression"):
         raise ValueError("model.regression_objective must be huber or regression")
+    if cfg.model.min_val_trades < 1:
+        raise ValueError("model.min_val_trades must be >= 1")
+    if cfg.model.val_lcb_z < 0.0:
+        raise ValueError("model.val_lcb_z must be >= 0")
+    if cfg.model.min_val_lcb is not None and not (-1e9 < float(cfg.model.min_val_lcb) < 1e9):
+        raise ValueError("model.min_val_lcb must be finite")
     if cfg.model.n_estimators < 1 or cfg.model.num_leaves < 2:
         raise ValueError("invalid model params")
     r = cfg.risk

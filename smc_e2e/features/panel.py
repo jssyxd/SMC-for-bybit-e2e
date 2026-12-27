@@ -161,10 +161,10 @@ def _extra_features(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def _higher_tf_features(
-    symbol: str, tf: str, cfg: E2EConfig
+    symbol: str, tf: str, cfg: E2EConfig, bars: pd.DataFrame | None = None
 ) -> pd.DataFrame:
     """Causal higher-timeframe features keyed by htf ``close_ms``."""
-    b = load_bars(symbol, tf, cfg.data.root, validate=cfg.data.validate)
+    b = bars if bars is not None else load_bars(symbol, tf, cfg.data.root, validate=cfg.data.validate)
     c = b["close"].to_numpy(dtype=float)
     h = b["high"].to_numpy(dtype=float)
     l = b["low"].to_numpy(dtype=float)
@@ -212,9 +212,16 @@ def build_panel(
     bars_by_symbol: dict[str, pd.DataFrame],
     funding_by_symbol: dict[str, pd.DataFrame] | None,
     cfg: E2EConfig,
+    htf_bars_by_symbol: dict[str, dict[str, pd.DataFrame]] | None = None,
 ) -> dict[str, pd.DataFrame]:
-    """Build the causal per-symbol feature panel with HTF, funding and XS features."""
+    """Build the causal per-symbol feature panel with HTF, funding and XS features.
+
+    ``htf_bars_by_symbol`` allows callers (live/online feature refresh) to pass
+    in-memory higher-timeframe bars keyed by ``{symbol: {timeframe: bars}}``;
+    when omitted the governed lake parquet files are loaded as before.
+    """
     funding_by_symbol = funding_by_symbol or {}
+    htf_bars_by_symbol = htf_bars_by_symbol or {}
     panels: dict[str, pd.DataFrame] = {}
     for sym in cfg.universe.symbols:
         bars = bars_by_symbol.get(sym)
@@ -249,7 +256,8 @@ def build_panel(
 
         # higher-timeframe features as-of merge on htf close_ms <= 15m close_ms
         for tf in cfg.universe.higher_timeframes:
-            htf = _higher_tf_features(sym, tf, cfg)
+            htf_in = (htf_bars_by_symbol.get(sym) or {}).get(tf)
+            htf = _higher_tf_features(sym, tf, cfg, bars=htf_in)
             df = pd.merge_asof(
                 df.sort_values("close_ms").reset_index(drop=True),
                 htf,

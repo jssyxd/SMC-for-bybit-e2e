@@ -144,6 +144,12 @@ def choose_regression_threshold(
     a deterministic validation-score quantile grid, and pick the cutoff that
     maximises validation mean net_r subject to ``min_val_trades``.  Ties break
     toward the higher cutoff.
+
+    When ``min_val_lcb`` is configured, candidates must additionally satisfy
+    ``mean - val_lcb_z * SE >= min_val_lcb`` on validation rows (standard error
+    across selected validation net_r, ddof=1).  If no cutoff passes, the call
+    fails closed (``val_sufficient=False``) so the test fold takes no trades
+    rather than trading a negative/noisy validation edge.
     """
     n = len(val_df)
     if n == 0 or len(scores) == 0:
@@ -153,11 +159,14 @@ def choose_regression_threshold(
             "val_win_rate": 0.0,
             "val_net_expectancy": 0.0,
             "val_net_r_sum": 0.0,
+            "val_lcb": 0.0,
             "val_sufficient": False,
             "metric": "net_expectancy",
         }
     net_r = val_df["net_r"].to_numpy(dtype=float)
     win = val_df["win"].to_numpy(dtype=float)
+    min_lcb = getattr(model_cfg, "min_val_lcb", None)
+    lcb_z = float(getattr(model_cfg, "val_lcb_z", 1.96))
     best: dict[str, Any] | None = None
     best_key: tuple[float, float] | None = None
     diag: list[dict[str, Any]] = []
@@ -171,9 +180,13 @@ def choose_regression_threshold(
         ev = float(net_r[sel].mean())
         tot = float(net_r[sel].sum())
         wr = float(win[sel].mean())
+        se = float(net_r[sel].std(ddof=1)) / np.sqrt(k) if k > 1 else 0.0
+        lcb = ev - lcb_z * se
         diag.append({"quantile": float(q), "threshold": th, "trades": k, "net_expectancy": ev,
-                     "net_r_sum": tot, "win_rate": wr})
+                     "net_r_sum": tot, "win_rate": wr, "net_lcb": lcb})
         if k < int(model_cfg.min_val_trades):
+            continue
+        if min_lcb is not None and lcb < float(min_lcb):
             continue
         key = (ev, th)
         if best_key is None or key > best_key:
@@ -184,6 +197,7 @@ def choose_regression_threshold(
                 "val_win_rate": wr,
                 "val_net_expectancy": ev,
                 "val_net_r_sum": tot,
+                "val_lcb": lcb,
                 "val_sufficient": True,
                 "metric": "net_expectancy",
             }
@@ -191,12 +205,14 @@ def choose_regression_threshold(
         th = float(np.quantile(scores, 0.5))
         sel = scores >= th
         k = int(sel.sum())
+        se = float(net_r[sel].std(ddof=1)) / np.sqrt(k) if k > 1 else 0.0
         best = {
             "threshold": th,
             "val_trades": k,
             "val_win_rate": float(win[sel].mean()) if k else 0.0,
             "val_net_expectancy": float(net_r[sel].mean()) if k else 0.0,
             "val_net_r_sum": float(net_r[sel].sum()) if k else 0.0,
+            "val_lcb": (float(net_r[sel].mean()) - lcb_z * se) if k else 0.0,
             "val_sufficient": False,
             "metric": "net_expectancy",
         }

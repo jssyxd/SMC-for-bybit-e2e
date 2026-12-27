@@ -101,7 +101,7 @@ model:
   type: lightgbm_meta_label
   target: net_r
   regression_objective: huber
-  huber_alpha: 0.5
+  huber_alpha: 0.25
   num_leaves: 15
   max_depth: 4
   learning_rate: 0.03
@@ -111,8 +111,13 @@ model:
   colsample_bytree: 0.8
   reg_lambda: 1.0
   threshold_grid: [0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70]
-  min_val_trades: 20
+  min_val_trades: 15
   threshold_metric: net_expectancy
+  # Fail-closed validation gate for the net-R regression cutoff: require the
+  # selected validation edge to have LCB (mean - 1.96*SE) > 0, else no trades
+  # in that fold. Keeps full-OOS fee drag controlled across all regimes.
+  min_val_lcb: 0.0
+  val_lcb_z: 1.96
   seed: 0
   num_threads: 1
 
