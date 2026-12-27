@@ -39,11 +39,28 @@ def _get_json(url: str, params: dict[str, Any] | None = None, timeout: float = 2
         url = f"{url}?{urllib.parse.urlencode(params)}"
     req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": "smc-v4-live/1"})
     fn = opener or urllib.request.urlopen
-    with fn(req, timeout=timeout) as resp:
-        out = json.loads(resp.read().decode("utf-8"))
-    if int(out.get("retCode", -1)) != 0:
-        raise RuntimeError(f"Bybit public API {url} failed retCode={out.get('retCode')} retMsg={out.get('retMsg')}")
-    return out
+    last_exc: Exception | None = None
+    for attempt in range(5):
+        try:
+            with fn(req, timeout=timeout) as resp:
+                out = json.loads(resp.read().decode("utf-8"))
+            ret = int(out.get("retCode", -1))
+            if ret == 0:
+                return out
+            msg = str(out.get("retMsg", ""))
+            last_exc = RuntimeError(f"Bybit public API {url} failed retCode={ret} retMsg={msg}")
+            # 10006 = rate limit; back off and retry with a little jitter-free delay.
+            if ret == 10006 and attempt < 4:
+                time.sleep(1.0 * (attempt + 1))
+                continue
+            raise last_exc
+        except Exception as exc:
+            last_exc = exc
+            if attempt < 4:
+                time.sleep(1.0 * (attempt + 1))
+                continue
+            raise
+    raise RuntimeError(f"Bybit public API {url} failed: {last_exc}")
 
 
 def _parse_klines(rows: list[list[Any]], tf: str, now_ms: int) -> pd.DataFrame:
@@ -124,10 +141,13 @@ def fetch_live_inputs(
     funding: dict[str, pd.DataFrame] = {}
     for sym in cfg.universe.symbols:
         bars[sym] = _fetch_klines(sym, cfg.universe.timeframe, kline_limit, now_ms, base_url, opener=opener)
+        time.sleep(0.15)
         htf[sym] = {}
         for tf in cfg.universe.higher_timeframes:
             htf[sym][tf] = _fetch_klines(sym, tf, kline_limit, now_ms, base_url, opener=opener)
+            time.sleep(0.15)
         funding[sym] = _fetch_funding(sym, funding_limit, base_url, opener=opener)
+        time.sleep(0.15)
     meta = {
         "now_ms": now_ms,
         "base_url": base_url,

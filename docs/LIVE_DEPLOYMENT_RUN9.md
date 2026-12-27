@@ -142,6 +142,8 @@ funding/HTF/横截面特征，并用 fold35 的预测阈值过滤候选。**
 - Bybit Demo 不支持 asset coin-info / fee-rate 接口，live 脚本用公开
   `/v5/market/instruments-info` 加载三个线性永续，并显式使用已验证的
   maker `0.0002` / taker `0.00055` 费率；
+- 公共行情 REST 请求带顺序间隔与 retCode `10006`（rate limit）指数退避重试；
+  `BAR_EVAL` 失败不会更新 `last_eval_bar_ms`，下一轮 5s tick 自动重试；
 - 日志/状态在 `/opt/smc-v4-live/logs/`，不包含 API 密钥；
 - 若需停手：`systemctl stop smc-v4-live`，并在 Bybit Demo 账户检查
   `/v5/position/list`、`/v5/order/realtime` 后撤单/平仓。

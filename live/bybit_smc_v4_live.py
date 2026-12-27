@@ -351,8 +351,8 @@ class SMCv4LiveStrategy(Strategy):
             closed_bar_close = (now_ms // BAR_MS) * BAR_MS
             if closed_bar_close > 0 and now_ms - closed_bar_close >= 3000:
                 if self._last_eval_bar_ms is None or closed_bar_close > self._last_eval_bar_ms:
-                    self._evaluate_bar(closed_bar_close)
-                    self._last_eval_bar_ms = closed_bar_close
+                    if self._evaluate_bar(closed_bar_close):
+                        self._last_eval_bar_ms = closed_bar_close
             if time.time() - self._last_heartbeat_ts >= 60 or self._timer_n <= 2:
                 self._last_heartbeat_ts = time.time()
                 try:
@@ -373,7 +373,7 @@ class SMCv4LiveStrategy(Strategy):
                 pass
 
     # ---------- entry evaluation ----------
-    def _evaluate_bar(self, target_close_ms: int) -> None:
+    def _evaluate_bar(self, target_close_ms: int) -> bool:
         self.counters["bars"] += 1
         now_ms = int(self.clock.timestamp_ns() // 1_000_000)
         try:
@@ -383,10 +383,10 @@ class SMCv4LiveStrategy(Strategy):
             )
         except Exception as exc:
             self._log(f"FEATURE_REFRESH_ERROR {type(exc).__name__}: {exc}")
-            return
+            return False
         if latest_ts is None:
             self._log("FEATURE_REFRESH no common closed bar")
-            return
+            return False
         cands = select_latest_candidates(
             matrix, feature_names=fnames, gate_u_max=self.gate_u_max,
             gate_c_max=self.gate_c_max, min_belief=self.min_belief,
@@ -396,11 +396,11 @@ class SMCv4LiveStrategy(Strategy):
             f"gated={len(cands)} features={len(fnames)}"
         )
         if len(cands) == 0:
-            return
+            return True
         missing = [f for f in self.feature_names if f not in cands.columns]
         if missing:
             self._log(f"FEATURE_SCHEMA_ERROR missing={missing[:5]}")
-            return
+            return False
         x = cands[self.feature_names].to_numpy(dtype=float)
         x[~np.isfinite(x)] = 0.0
         preds = self.booster.predict(x)
@@ -417,6 +417,7 @@ class SMCv4LiveStrategy(Strategy):
             if passed:
                 self.counters["signals_passed"] += 1
                 self._submit_entry(row, pred, int(row.ts_ms if hasattr(row, "ts_ms") else latest_ts), now_ms)
+        return True
 
     def _can_enter(self, sym: str, now_ms: int) -> str | None:
         if sym in self.pending or sym in self.positions:
