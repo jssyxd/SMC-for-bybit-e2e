@@ -1,0 +1,296 @@
+{
+  "checks": {
+    "backtest_node_available": true,
+    "bybit_adapter_imports": true,
+    "fixture_BNBUSDT": true,
+    "fixture_BTCUSDT": true,
+    "fixture_ETHUSDT": true,
+    "nautilus_version_pinned": true,
+    "policy_fees_match_engine": true,
+    "policy_universe_matches": true
+  },
+  "expected_version": "2.0.0rc12",
+  "fixtures": {
+    "BNBUSDT": {
+      "checks": {
+        "all_orders_filled": true,
+        "entry_limit_maker": true,
+        "entry_maker_fee_matches": true,
+        "exit_market_taker": true,
+        "exit_taker_fee_matches": true,
+        "position_round_trip": true,
+        "two_fills": true
+      },
+      "expected": {
+        "entry_fee": 0.198,
+        "exit_fee": 0.54725
+      },
+      "fills": [
+        {
+          "commission": "0.19800000 USDT",
+          "commission_amount": 0.198,
+          "last_px": "99.00",
+          "last_px_float": 99.0,
+          "last_qty": "10.00",
+          "liquidity_side": "MAKER",
+          "order_side": "BUY",
+          "order_type": "LIMIT",
+          "ts_event": 1797724920000000000
+        },
+        {
+          "commission": "0.54725000 USDT",
+          "commission_amount": 0.54725,
+          "last_px": "99.50",
+          "last_px_float": 99.5,
+          "last_qty": "10.00",
+          "liquidity_side": "TAKER",
+          "order_side": "SELL",
+          "order_type": "MARKET",
+          "ts_event": 1797724920000000000
+        }
+      ],
+      "instrument_id": "BNBUSDT-LINEAR.BYBIT",
+      "orders": [
+        {
+          "status": "FILLED",
+          "type": "LIMIT"
+        },
+        {
+          "status": "FILLED",
+          "type": "MARKET"
+        }
+      ],
+      "pass": true,
+      "qty": "10.00",
+      "result": {
+        "iterations": 4,
+        "summary": {
+          "account.BYBIT.balance.USDT.free": "100004.25475000 USDT",
+          "account.BYBIT.balance.USDT.locked": "0.00000000 USDT",
+          "account.BYBIT.balance.USDT.total": "100004.25475000 USDT",
+          "account.BYBIT.base_currency": "USDT",
+          "account.BYBIT.event_count": "4",
+          "account.BYBIT.id": "BYBIT-001",
+          "account.BYBIT.type": "MARGIN",
+          "iterations": "4",
+          "orders.closed": "2",
+          "orders.emulated": "0",
+          "orders.inflight": "0",
+          "orders.open": "0",
+          "orders.total": "2",
+          "positions.closed": "1",
+          "positions.open": "0",
+          "positions.snapshots": "0",
+          "positions.total": "1",
+          "positions.total_with_snapshots": "1",
+          "total_events": "5",
+          "venues.total": "1"
+        },
+        "total_orders": 2,
+        "total_positions": 1
+      },
+      "spec": {
+        "base": "BNB",
+        "max_qty": 940.0,
+        "min_notional": 5.0,
+        "min_qty": 0.01,
+        "price_increment": 0.01,
+        "price_precision": 2,
+        "quote": "USDT",
+        "size_increment": 0.01,
+        "size_precision": 2
+      },
+      "symbol": "BNBUSDT"
+    },
+    "BTCUSDT": {
+      "checks": {
+        "all_orders_filled": true,
+        "entry_limit_maker": true,
+        "entry_maker_fee_matches": true,
+        "exit_market_taker": true,
+        "exit_taker_fee_matches": true,
+        "position_round_trip": true,
+        "two_fills": true
+      },
+      "expected": {
+        "entry_fee": 0.00198,
+        "exit_fee": 0.005472500000000001
+      },
+      "fills": [
+        {
+          "commission": "0.00198000 USDT",
+          "commission_amount": 0.00198,
+          "last_px": "99.0",
+          "last_px_float": 99.0,
+          "last_qty": "0.100",
+          "liquidity_side": "MAKER",
+          "order_side": "BUY",
+          "order_type": "LIMIT",
+          "ts_event": 1797724920000000000
+        },
+        {
+          "commission": "0.00547250 USDT",
+          "commission_amount": 0.0054725,
+          "last_px": "99.5",
+          "last_px_float": 99.5,
+          "last_qty": "0.100",
+          "liquidity_side": "TAKER",
+          "order_side": "SELL",
+          "order_type": "MARKET",
+          "ts_event": 1797724920000000000
+        }
+      ],
+      "instrument_id": "BTCUSDT-LINEAR.BYBIT",
+      "orders": [
+        {
+          "status": "FILLED",
+          "type": "LIMIT"
+        },
+        {
+          "status": "FILLED",
+          "type": "MARKET"
+        }
+      ],
+      "pass": true,
+      "qty": "0.100",
+      "result": {
+        "iterations": 4,
+        "summary": {
+          "account.BYBIT.balance.USDT.free": "100000.04254750 USDT",
+          "account.BYBIT.balance.USDT.locked": "0.00000000 USDT",
+          "account.BYBIT.balance.USDT.total": "100000.04254750 USDT",
+          "account.BYBIT.base_currency": "USDT",
+          "account.BYBIT.event_count": "4",
+          "account.BYBIT.id": "BYBIT-001",
+          "account.BYBIT.type": "MARGIN",
+          "iterations": "4",
+          "orders.closed": "2",
+          "orders.emulated": "0",
+          "orders.inflight": "0",
+          "orders.open": "0",
+          "orders.total": "2",
+          "positions.closed": "1",
+          "positions.open": "0",
+          "positions.snapshots": "0",
+          "positions.total": "1",
+          "positions.total_with_snapshots": "1",
+          "total_events": "5",
+          "venues.total": "1"
+        },
+        "total_orders": 2,
+        "total_positions": 1
+      },
+      "spec": {
+        "base": "BTC",
+        "max_qty": 1500.0,
+        "min_notional": 5.0,
+        "min_qty": 0.001,
+        "price_increment": 0.1,
+        "price_precision": 1,
+        "quote": "USDT",
+        "size_increment": 0.001,
+        "size_precision": 3
+      },
+      "symbol": "BTCUSDT"
+    },
+    "ETHUSDT": {
+      "checks": {
+        "all_orders_filled": true,
+        "entry_limit_maker": true,
+        "entry_maker_fee_matches": true,
+        "exit_market_taker": true,
+        "exit_taker_fee_matches": true,
+        "position_round_trip": true,
+        "two_fills": true
+      },
+      "expected": {
+        "entry_fee": 0.0198,
+        "exit_fee": 0.054725
+      },
+      "fills": [
+        {
+          "commission": "0.01980000 USDT",
+          "commission_amount": 0.0198,
+          "last_px": "99.00",
+          "last_px_float": 99.0,
+          "last_qty": "1.00",
+          "liquidity_side": "MAKER",
+          "order_side": "BUY",
+          "order_type": "LIMIT",
+          "ts_event": 1797724920000000000
+        },
+        {
+          "commission": "0.05472500 USDT",
+          "commission_amount": 0.054725,
+          "last_px": "99.50",
+          "last_px_float": 99.5,
+          "last_qty": "1.00",
+          "liquidity_side": "TAKER",
+          "order_side": "SELL",
+          "order_type": "MARKET",
+          "ts_event": 1797724920000000000
+        }
+      ],
+      "instrument_id": "ETHUSDT-LINEAR.BYBIT",
+      "orders": [
+        {
+          "status": "FILLED",
+          "type": "LIMIT"
+        },
+        {
+          "status": "FILLED",
+          "type": "MARKET"
+        }
+      ],
+      "pass": true,
+      "qty": "1.00",
+      "result": {
+        "iterations": 4,
+        "summary": {
+          "account.BYBIT.balance.USDT.free": "100000.42547500 USDT",
+          "account.BYBIT.balance.USDT.locked": "0.00000000 USDT",
+          "account.BYBIT.balance.USDT.total": "100000.42547500 USDT",
+          "account.BYBIT.base_currency": "USDT",
+          "account.BYBIT.event_count": "4",
+          "account.BYBIT.id": "BYBIT-001",
+          "account.BYBIT.type": "MARGIN",
+          "iterations": "4",
+          "orders.closed": "2",
+          "orders.emulated": "0",
+          "orders.inflight": "0",
+          "orders.open": "0",
+          "orders.total": "2",
+          "positions.closed": "1",
+          "positions.open": "0",
+          "positions.snapshots": "0",
+          "positions.total": "1",
+          "positions.total_with_snapshots": "1",
+          "total_events": "5",
+          "venues.total": "1"
+        },
+        "total_orders": 2,
+        "total_positions": 1
+      },
+      "spec": {
+        "base": "ETH",
+        "max_qty": 10000.0,
+        "min_notional": 5.0,
+        "min_qty": 0.01,
+        "price_increment": 0.01,
+        "price_precision": 2,
+        "quote": "USDT",
+        "size_increment": 0.01,
+        "size_precision": 2
+      },
+      "symbol": "ETHUSDT"
+    }
+  },
+  "generated_utc": "2026-12-26T18:27:52.314530+00:00",
+  "nautilus_version": "2.0.0rc12",
+  "pass": true,
+  "policy_hash": "6c12c63f9a5d294e46c647fc1beeae77e8603d5f52589f47cfba497aee5621b9",
+  "policy_version": "v1",
+  "python": "3.14.4",
+  "schema": "smc.e2e.nautilus_v2_preflight.v1",
+  "scope": "preflight: env/imports + Bybit linear-perpetual limit-maker/market-taker fee fixture; full V5 order-state/funding parity remains specified-not-complete"
+}

@@ -1,0 +1,122 @@
+{
+  "artifacts": {
+    "run_dir": "reports/e2e/bybit_v4_logrun_v5_gov"
+  },
+  "config_hash": "40c141063c5b698bf19f30271a9fce9115ef3971431c1d690f915cfe12eaeffd",
+  "costs": {
+    "funding_interval_hours": 8,
+    "include_funding": true,
+    "maker_fee_rate": 0.0002,
+    "taker_fee_rate": 0.00055,
+    "taker_slippage_bps": 0.0
+  },
+  "data_end": "2026-12-24T00:00:00+00:00",
+  "data_start": "2022-01-01T00:00:00+00:00",
+  "experiment_id": "smc_v4_bybit_e2e:40c141063c5b698b",
+  "gate_tuning": {
+    "c_max_grid": [
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35
+    ],
+    "enabled": true,
+    "lcb_z": 1.96,
+    "min_trades": 20,
+    "objective": "net_lcb",
+    "selection_split": "train",
+    "u_max_grid": [
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45
+    ]
+  },
+  "gates": {
+    "max_drawdown_pct": 0.2,
+    "min_bootstrap_lcb": 0.0,
+    "min_month_cluster_lcb": 0.0,
+    "min_net_expectancy": 0.0,
+    "min_oos_trades": 100,
+    "min_positive_fold_ratio": 0.5,
+    "min_profit_factor": 1.2,
+    "min_sharpe": 0.0,
+    "require_funding_coverage": true,
+    "require_positive_net": true
+  },
+  "holdout_used": false,
+  "hypothesis": "Deterministic SMC v4/V5 exit E2E on Bybit BTC/ETH/BNB 15m with non-frozen per-fold u_max/c_max gate; research window only.",
+  "mode": "research",
+  "model": {
+    "colsample_bytree": 0.8,
+    "enabled": true,
+    "learning_rate": 0.05,
+    "max_depth": 4,
+    "min_child_samples": 50,
+    "min_val_trades": 20,
+    "n_estimators": 150,
+    "num_leaves": 15,
+    "num_threads": 1,
+    "reg_lambda": 1.0,
+    "seed": 0,
+    "subsample": 0.8,
+    "target": "win",
+    "threshold_grid": [
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7
+    ],
+    "threshold_metric": "net_expectancy",
+    "type": "lightgbm_meta_label"
+  },
+  "protected_policy_hash": "3df71c242deac8b0658342ba2a30c3c19c4fd815788f0edc5e3045403702a988",
+  "protected_policy_version": "v1",
+  "risk": {
+    "cooldown_bars": 48,
+    "daily_loss_limit_pct": 0.03,
+    "enable_daily_loss_limit": false,
+    "enable_kill_switch": false,
+    "initial_equity": 100000.0,
+    "kill_switch_drawdown_pct": 0.2,
+    "leverage": 3.0,
+    "max_concurrent_positions": 3,
+    "max_loss_streak": 3,
+    "pool_margin": 0.9,
+    "risk_pct": 0.01
+  },
+  "schema": "smc_e2e.experiment_spec.v1",
+  "strategy_overrides": {
+    "c_max": 0.4,
+    "u_max": 0.35
+  },
+  "test_end": "2026-12-24T00:00:00+00:00",
+  "test_start": "2023-10-01T00:00:00+00:00",
+  "timeframe": "15m",
+  "trial_count": 481,
+  "universe": {
+    "higher_timeframes": [
+      "1h",
+      "4h"
+    ],
+    "instrument_ids": {
+      "BNBUSDT": "BNBUSDT-LINEAR.BYBIT",
+      "BTCUSDT": "BTCUSDT-LINEAR.BYBIT",
+      "ETHUSDT": "ETHUSDT-LINEAR.BYBIT"
+    },
+    "product": "LINEAR",
+    "symbols": [
+      "BTCUSDT",
+      "ETHUSDT",
+      "BNBUSDT"
+    ],
+    "timeframe": "15m",
+    "venue": "BYBIT"
+  }
+}

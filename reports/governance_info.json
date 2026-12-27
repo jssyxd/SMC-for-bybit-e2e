@@ -1,0 +1,77 @@
+{
+  "costs": {
+    "funding_interval_hours": 8,
+    "include_funding": true,
+    "maker_fee_rate": 0.0002,
+    "taker_fee_rate": 0.00055,
+    "taker_slippage_bps": 0.0
+  },
+  "gates": {
+    "max_drawdown_pct": 0.2,
+    "min_bootstrap_lcb": 0.0,
+    "min_month_cluster_lcb": 0.0,
+    "min_net_expectancy": 0.0,
+    "min_oos_trades": 100,
+    "min_positive_fold_ratio": 0.5,
+    "min_profit_factor": 1.2,
+    "min_sharpe": 0.0,
+    "require_funding_coverage": true,
+    "require_positive_net": true
+  },
+  "holdout": {
+    "end": "2027-12-25T00:00:00Z",
+    "holdout_id": "H1_2026-12-25_2027-12-24",
+    "max_evaluations": 1,
+    "rationale": "Future-only sealed holdout after the 2026-12-26 policy seal; prevents retroactive holdout contamination.",
+    "research_policy": "Research runs, experiments and data refreshes must not read, train on, select on, or evaluate any bar/tick/funding at or after holdout.start. Historical data 2021-12-21..2026-12-24 has already been used in prior walk-forward and audits, so it is not a clean holdout. The only clean holdout is future data inside half-open [start, end) = [2026-12-25T00:00:00Z, 2027-12-25T00:00:00Z), i.e. through 2027-12-24 end. Evaluation requires a root-owned unlock file with policy_hash + experiment_id and at most max_evaluations runs.",
+    "schema": "smc.governance.holdout.v1",
+    "sealed_at_utc": "2026-12-26T00:00:00Z",
+    "start": "2026-12-25T00:00:00Z",
+    "unlock_file": "state/holdout_unlock.json",
+    "unlock_required": true
+  },
+  "policy_hash": "3df71c242deac8b0658342ba2a30c3c19c4fd815788f0edc5e3045403702a988",
+  "policy_version": "v1",
+  "protected_files": [
+    "README.md",
+    "gatekeeper.py",
+    "policy/v1/costs.json",
+    "policy/v1/gates.json",
+    "policy/v1/holdout.json",
+    "policy/v1/risk.json",
+    "policy/v1/universe.json"
+  ],
+  "risk": {
+    "cooldown_bars": 48,
+    "daily_loss_limit_pct": 0.03,
+    "enable_daily_loss_limit": false,
+    "enable_kill_switch": false,
+    "initial_equity": 100000.0,
+    "kill_switch_drawdown_pct": 0.2,
+    "leverage": 3.0,
+    "max_concurrent_positions": 3,
+    "max_loss_streak": 3,
+    "pool_margin": 0.9,
+    "risk_pct": 0.01
+  },
+  "schema": "smc.governance.info.v1",
+  "universe": {
+    "higher_timeframes": [
+      "1h",
+      "4h"
+    ],
+    "instrument_ids": {
+      "BNBUSDT": "BNBUSDT-LINEAR.BYBIT",
+      "BTCUSDT": "BTCUSDT-LINEAR.BYBIT",
+      "ETHUSDT": "ETHUSDT-LINEAR.BYBIT"
+    },
+    "product": "LINEAR",
+    "symbols": [
+      "BTCUSDT",
+      "ETHUSDT",
+      "BNBUSDT"
+    ],
+    "timeframe": "15m",
+    "venue": "BYBIT"
+  }
+}

@@ -1,0 +1,961 @@
+{
+  "checks": {
+    "fixture_v5_entry_expiry": true,
+    "fixture_v5_fallback_gap_long": true,
+    "fixture_v5_fallback_long": true,
+    "fixture_v5_funding_long": true,
+    "fixture_v5_min_qty": true,
+    "fixture_v5_sl_gap_long": true,
+    "fixture_v5_sl_long": true,
+    "fixture_v5_tp1_then_original_sl_long": true,
+    "fixture_v5_tp1_tp2_long": true,
+    "fixture_v5_tp1_tp2_short": true,
+    "nautilus_version_pinned": true
+  },
+  "expected_version": "2.0.0rc12",
+  "fixtures": {
+    "v5_entry_expiry": {
+      "checks": {
+        "no_fill_matches": true
+      },
+      "comparison": {
+        "checks": {
+          "no_fill_matches": true
+        },
+        "pass": true
+      },
+      "direction": 1,
+      "levels": {
+        "entry": 99.8,
+        "qty": 0.1,
+        "qty_tp1": 0.03,
+        "qty_tp2": 0.07,
+        "sl": 98.3,
+        "sl_dist": 1.5,
+        "tp1": 102.0,
+        "tp2": 102.8
+      },
+      "nautilus_fills": [],
+      "nautilus_summary": {
+        "account.BYBIT.balance.USDT.free": "100000.00000000 USDT",
+        "account.BYBIT.balance.USDT.locked": "0.00000000 USDT",
+        "account.BYBIT.balance.USDT.total": "100000.00000000 USDT",
+        "account.BYBIT.base_currency": "USDT",
+        "account.BYBIT.event_count": "3",
+        "account.BYBIT.id": "BYBIT-001",
+        "account.BYBIT.type": "MARGIN",
+        "iterations": "50",
+        "orders.closed": "1",
+        "orders.emulated": "0",
+        "orders.inflight": "0",
+        "orders.open": "0",
+        "orders.total": "1",
+        "positions.closed": "0",
+        "positions.open": "0",
+        "positions.snapshots": "0",
+        "positions.total": "0",
+        "positions.total_with_snapshots": "0",
+        "total_events": "3",
+        "venues.total": "1"
+      },
+      "note": "no entry touch within 45m",
+      "pass": true,
+      "qty": 0.1
+    },
+    "v5_fallback_gap_long": {
+      "checks": {
+        "entry_maker_price": true,
+        "exit_fees_liquidity_match": true,
+        "exit_prices_qtys_match": true,
+        "exit_roles": true,
+        "fill_count": true,
+        "net_pnl_matches_reference": true,
+        "position_closed": true
+      },
+      "comparison": {
+        "actual_net": 0.17848425000556745,
+        "checks": {
+          "entry_maker_price": true,
+          "exit_fees_liquidity_match": true,
+          "exit_prices_qtys_match": true,
+          "exit_roles": true,
+          "fill_count": true,
+          "net_pnl_matches_reference": true,
+          "position_closed": true
+        },
+        "expected_net": 0.17848425000000032,
+        "pass": true,
+        "reference": {
+          "entry_px": 99.8,
+          "entry_ts_ms": 1797724920000,
+          "exit_reason": "TP1_FALLBACK",
+          "exit_ts_ms": 1797725040000,
+          "fee_r": 0.043438333333333336,
+          "filled": true,
+          "funding_r": 0.0,
+          "gross_r": 1.2333333333333352,
+          "net_r": 1.189895000000002
+        }
+      },
+      "direction": 1,
+      "levels": {
+        "entry": 99.8,
+        "qty": 0.1,
+        "qty_tp1": 0.03,
+        "qty_tp2": 0.07,
+        "sl": 98.3,
+        "sl_dist": 1.5,
+        "tp1": 102.0,
+        "tp2": 102.8
+      },
+      "nautilus_fills": [
+        {
+          "commission": 0.001996,
+          "liquidity": "MAKER",
+          "px": 99.8,
+          "qty": 0.1,
+          "role": "ENT",
+          "side": "BUY",
+          "ts_ms": 1797724920000,
+          "type": "LIMIT"
+        },
+        {
+          "commission": 0.000612,
+          "liquidity": "MAKER",
+          "px": 102.0,
+          "qty": 0.03,
+          "role": "TP1",
+          "side": "SELL",
+          "ts_ms": 1797724980000,
+          "type": "LIMIT"
+        },
+        {
+          "commission": 0.00390775,
+          "liquidity": "TAKER",
+          "px": 101.5,
+          "qty": 0.07,
+          "role": "FB",
+          "side": "SELL",
+          "ts_ms": 1797725040000,
+          "type": "STOP_MARKET"
+        }
+      ],
+      "nautilus_summary": {
+        "account.BYBIT.balance.USDT.free": "100000.17848425 USDT",
+        "account.BYBIT.balance.USDT.locked": "0.00000000 USDT",
+        "account.BYBIT.balance.USDT.total": "100000.17848425 USDT",
+        "account.BYBIT.base_currency": "USDT",
+        "account.BYBIT.event_count": "14",
+        "account.BYBIT.id": "BYBIT-001",
+        "account.BYBIT.type": "MARGIN",
+        "iterations": "5",
+        "orders.closed": "6",
+        "orders.emulated": "0",
+        "orders.inflight": "0",
+        "orders.open": "0",
+        "orders.total": "6",
+        "positions.closed": "1",
+        "positions.open": "0",
+        "positions.snapshots": "0",
+        "positions.total": "1",
+        "positions.total_with_snapshots": "1",
+        "total_events": "19",
+        "venues.total": "1"
+      },
+      "note": "fallback adverse gap fills at open",
+      "pass": true,
+      "qty": 0.1
+    },
+    "v5_fallback_long": {
+      "checks": {
+        "entry_maker_price": true,
+        "exit_fees_liquidity_match": true,
+        "exit_prices_qtys_match": true,
+        "exit_roles": true,
+        "fill_count": true,
+        "net_pnl_matches_reference": true,
+        "position_closed": true
+      },
+      "comparison": {
+        "actual_net": 0.21346499999344815,
+        "checks": {
+          "entry_maker_price": true,
+          "exit_fees_liquidity_match": true,
+          "exit_prices_qtys_match": true,
+          "exit_roles": true,
+          "fill_count": true,
+          "net_pnl_matches_reference": true,
+          "position_closed": true
+        },
+        "expected_net": 0.2134650000000003,
+        "pass": true,
+        "reference": {
+          "entry_px": 99.8,
+          "entry_ts_ms": 1797724920000,
+          "exit_reason": "TP1_FALLBACK",
+          "exit_ts_ms": 1797725040000,
+          "fee_r": 0.04356666666666667,
+          "filled": true,
+          "funding_r": 0.0,
+          "gross_r": 1.4666666666666686,
+          "net_r": 1.4231000000000018
+        }
+      },
+      "direction": 1,
+      "levels": {
+        "entry": 99.8,
+        "qty": 0.1,
+        "qty_tp1": 0.03,
+        "qty_tp2": 0.07,
+        "sl": 98.3,
+        "sl_dist": 1.5,
+        "tp1": 102.0,
+        "tp2": 102.8
+      },
+      "nautilus_fills": [
+        {
+          "commission": 0.001996,
+          "liquidity": "MAKER",
+          "px": 99.8,
+          "qty": 0.1,
+          "role": "ENT",
+          "side": "BUY",
+          "ts_ms": 1797724920000,
+          "type": "LIMIT"
+        },
+        {
+          "commission": 0.000612,
+          "liquidity": "MAKER",
+          "px": 102.0,
+          "qty": 0.03,
+          "role": "TP1",
+          "side": "SELL",
+          "ts_ms": 1797724980000,
+          "type": "LIMIT"
+        },
+        {
+          "commission": 0.003927,
+          "liquidity": "TAKER",
+          "px": 102.0,
+          "qty": 0.07,
+          "role": "FB",
+          "side": "SELL",
+          "ts_ms": 1797725040000,
+          "type": "STOP_MARKET"
+        }
+      ],
+      "nautilus_summary": {
+        "account.BYBIT.balance.USDT.free": "100000.21346500 USDT",
+        "account.BYBIT.balance.USDT.locked": "0.00000000 USDT",
+        "account.BYBIT.balance.USDT.total": "100000.21346500 USDT",
+        "account.BYBIT.base_currency": "USDT",
+        "account.BYBIT.event_count": "14",
+        "account.BYBIT.id": "BYBIT-001",
+        "account.BYBIT.type": "MARGIN",
+        "iterations": "6",
+        "orders.closed": "6",
+        "orders.emulated": "0",
+        "orders.inflight": "0",
+        "orders.open": "0",
+        "orders.total": "6",
+        "positions.closed": "1",
+        "positions.open": "0",
+        "positions.snapshots": "0",
+        "positions.total": "1",
+        "positions.total_with_snapshots": "1",
+        "total_events": "19",
+        "venues.total": "1"
+      },
+      "note": "TP1 limit maker then fallback stop-market at TP1",
+      "pass": true,
+      "qty": 0.1
+    },
+    "v5_funding_long": {
+      "checks": {
+        "entry_maker_price": true,
+        "exit_fees_liquidity_match": true,
+        "exit_prices_qtys_match": true,
+        "exit_roles": true,
+        "fill_count": true,
+        "net_pnl_matches_reference": true,
+        "position_closed": true
+      },
+      "comparison": {
+        "actual_net": 0.25943419999384787,
+        "checks": {
+          "entry_maker_price": true,
+          "exit_fees_liquidity_match": true,
+          "exit_prices_qtys_match": true,
+          "exit_roles": true,
+          "fill_count": true,
+          "net_pnl_matches_reference": true,
+          "position_closed": true
+        },
+        "expected_net": 0.2594342000000001,
+        "pass": true,
+        "reference": {
+          "entry_px": 99.8,
+          "entry_ts_ms": 1797724920000,
+          "exit_reason": "TP1_TP2",
+          "exit_ts_ms": 1797725520000,
+          "fee_r": 0.043772000000000005,
+          "filled": true,
+          "funding_r": 0.06666666666666667,
+          "gross_r": 1.8400000000000005,
+          "net_r": 1.7295613333333337
+        }
+      },
+      "direction": 1,
+      "levels": {
+        "entry": 99.8,
+        "qty": 0.1,
+        "qty_tp1": 0.03,
+        "qty_tp2": 0.07,
+        "sl": 98.3,
+        "sl_dist": 1.5,
+        "tp1": 102.0,
+        "tp2": 102.8
+      },
+      "nautilus_fills": [
+        {
+          "commission": 0.001996,
+          "liquidity": "MAKER",
+          "px": 99.8,
+          "qty": 0.1,
+          "role": "ENT",
+          "side": "BUY",
+          "ts_ms": 1797724920000,
+          "type": "LIMIT"
+        },
+        {
+          "commission": 0.000612,
+          "liquidity": "MAKER",
+          "px": 102.0,
+          "qty": 0.03,
+          "role": "TP1",
+          "side": "SELL",
+          "ts_ms": 1797725520000,
+          "type": "LIMIT"
+        },
+        {
+          "commission": 0.0039578,
+          "liquidity": "TAKER",
+          "px": 102.8,
+          "qty": 0.07,
+          "role": "?",
+          "side": "SELL",
+          "ts_ms": 1797725520000,
+          "type": "MARKET_IF_TOUCHED"
+        }
+      ],
+      "nautilus_summary": {
+        "account.BYBIT.balance.USDT.free": "100000.25943420 USDT",
+        "account.BYBIT.balance.USDT.locked": "0.00000000 USDT",
+        "account.BYBIT.balance.USDT.total": "100000.25943420 USDT",
+        "account.BYBIT.base_currency": "USDT",
+        "account.BYBIT.event_count": "11",
+        "account.BYBIT.id": "BYBIT-001",
+        "account.BYBIT.type": "MARGIN",
+        "iterations": "14",
+        "orders.closed": "6",
+        "orders.emulated": "0",
+        "orders.inflight": "0",
+        "orders.open": "0",
+        "orders.total": "6",
+        "positions.closed": "1",
+        "positions.open": "0",
+        "positions.snapshots": "0",
+        "positions.total": "1",
+        "positions.total_with_snapshots": "1",
+        "total_events": "17",
+        "venues.total": "1"
+      },
+      "note": "FundingRateUpdate settled on open position",
+      "pass": true,
+      "qty": 0.1
+    },
+    "v5_min_qty": {
+      "checks": {
+        "min_qty_entry": true,
+        "min_qty_no_tp2": true,
+        "min_qty_tp1_full": true,
+        "position_closed": true
+      },
+      "comparison": {
+        "actual_net": 2.20962999999756,
+        "checks": {
+          "min_qty_entry": true,
+          "min_qty_no_tp2": true,
+          "min_qty_tp1_full": true,
+          "position_closed": true
+        },
+        "expected_net": null,
+        "pass": true
+      },
+      "direction": 1,
+      "levels": {
+        "entry": 99800.0,
+        "qty": 0.001,
+        "qty_tp1": 0.001,
+        "qty_tp2": 0.0,
+        "sl": 98300.0,
+        "sl_dist": 1500.0,
+        "tp1": 102050.0,
+        "tp2": 102800.0
+      },
+      "nautilus_fills": [
+        {
+          "commission": 0.01996,
+          "liquidity": "MAKER",
+          "px": 99800.0,
+          "qty": 0.001,
+          "role": "ENT",
+          "side": "BUY",
+          "ts_ms": 1797724920000,
+          "type": "LIMIT"
+        },
+        {
+          "commission": 0.02041,
+          "liquidity": "MAKER",
+          "px": 102050.0,
+          "qty": 0.001,
+          "role": "TP1",
+          "side": "SELL",
+          "ts_ms": 1797724980000,
+          "type": "LIMIT"
+        }
+      ],
+      "nautilus_summary": {
+        "account.BYBIT.balance.USDT.free": "100002.20963000 USDT",
+        "account.BYBIT.balance.USDT.locked": "0.00000000 USDT",
+        "account.BYBIT.balance.USDT.total": "100002.20963000 USDT",
+        "account.BYBIT.base_currency": "USDT",
+        "account.BYBIT.event_count": "7",
+        "account.BYBIT.id": "BYBIT-001",
+        "account.BYBIT.type": "MARGIN",
+        "iterations": "4",
+        "orders.closed": "3",
+        "orders.emulated": "0",
+        "orders.inflight": "0",
+        "orders.open": "0",
+        "orders.total": "3",
+        "positions.closed": "1",
+        "positions.open": "0",
+        "positions.snapshots": "0",
+        "positions.total": "1",
+        "positions.total_with_snapshots": "1",
+        "total_events": "9",
+        "venues.total": "1"
+      },
+      "note": "min_qty position (price scaled 1000x for Bybit minNotional): TP1 full qty, no TP2",
+      "pass": true,
+      "qty": 0.001
+    },
+    "v5_sl_gap_long": {
+      "checks": {
+        "entry_maker_price": true,
+        "exit_fees_liquidity_match": true,
+        "exit_prices_qtys_match": true,
+        "exit_roles": true,
+        "fill_count": true,
+        "net_pnl_matches_reference": true,
+        "position_closed": true
+      },
+      "comparison": {
+        "actual_net": -0.2373585000023013,
+        "checks": {
+          "entry_maker_price": true,
+          "exit_fees_liquidity_match": true,
+          "exit_prices_qtys_match": true,
+          "exit_roles": true,
+          "fill_count": true,
+          "net_pnl_matches_reference": true,
+          "position_closed": true
+        },
+        "expected_net": -0.23735849999999972,
+        "pass": true,
+        "reference": {
+          "entry_px": 99.8,
+          "entry_ts_ms": 1797724920000,
+          "exit_reason": "STOP_LOSS",
+          "exit_ts_ms": 1797724980000,
+          "fee_r": 0.04905666666666667,
+          "filled": true,
+          "funding_r": 0.0,
+          "gross_r": -1.5333333333333314,
+          "net_r": -1.5823899999999982
+        }
+      },
+      "direction": 1,
+      "levels": {
+        "entry": 99.8,
+        "qty": 0.1,
+        "qty_tp1": 0.03,
+        "qty_tp2": 0.07,
+        "sl": 98.3,
+        "sl_dist": 1.5,
+        "tp1": 102.0,
+        "tp2": 102.8
+      },
+      "nautilus_fills": [
+        {
+          "commission": 0.001996,
+          "liquidity": "MAKER",
+          "px": 99.8,
+          "qty": 0.1,
+          "role": "ENT",
+          "side": "BUY",
+          "ts_ms": 1797724920000,
+          "type": "LIMIT"
+        },
+        {
+          "commission": 0.0053625,
+          "liquidity": "TAKER",
+          "px": 97.5,
+          "qty": 0.1,
+          "role": "SL",
+          "side": "SELL",
+          "ts_ms": 1797724980000,
+          "type": "STOP_MARKET"
+        }
+      ],
+      "nautilus_summary": {
+        "account.BYBIT.balance.USDT.free": "99999.76264150 USDT",
+        "account.BYBIT.balance.USDT.locked": "0.00000000 USDT",
+        "account.BYBIT.balance.USDT.total": "99999.76264150 USDT",
+        "account.BYBIT.base_currency": "USDT",
+        "account.BYBIT.event_count": "9",
+        "account.BYBIT.id": "BYBIT-001",
+        "account.BYBIT.type": "MARGIN",
+        "iterations": "4",
+        "orders.closed": "4",
+        "orders.emulated": "0",
+        "orders.inflight": "0",
+        "orders.open": "0",
+        "orders.total": "4",
+        "positions.closed": "1",
+        "positions.open": "0",
+        "positions.snapshots": "0",
+        "positions.total": "1",
+        "positions.total_with_snapshots": "1",
+        "total_events": "12",
+        "venues.total": "1"
+      },
+      "note": "SL adverse gap fills at open",
+      "pass": true,
+      "qty": 0.1
+    },
+    "v5_sl_long": {
+      "checks": {
+        "entry_maker_price": true,
+        "exit_fees_liquidity_match": true,
+        "exit_prices_qtys_match": true,
+        "exit_roles": true,
+        "fill_count": true,
+        "net_pnl_matches_reference": true,
+        "position_closed": true
+      },
+      "comparison": {
+        "actual_net": -0.15740250000089873,
+        "checks": {
+          "entry_maker_price": true,
+          "exit_fees_liquidity_match": true,
+          "exit_prices_qtys_match": true,
+          "exit_roles": true,
+          "fill_count": true,
+          "net_pnl_matches_reference": true,
+          "position_closed": true
+        },
+        "expected_net": -0.1574025,
+        "pass": true,
+        "reference": {
+          "entry_px": 99.8,
+          "entry_ts_ms": 1797724920000,
+          "exit_reason": "STOP_LOSS",
+          "exit_ts_ms": 1797724980000,
+          "fee_r": 0.049350000000000005,
+          "filled": true,
+          "funding_r": 0.0,
+          "gross_r": -1.0,
+          "net_r": -1.04935
+        }
+      },
+      "direction": 1,
+      "levels": {
+        "entry": 99.8,
+        "qty": 0.1,
+        "qty_tp1": 0.03,
+        "qty_tp2": 0.07,
+        "sl": 98.3,
+        "sl_dist": 1.5,
+        "tp1": 102.0,
+        "tp2": 102.8
+      },
+      "nautilus_fills": [
+        {
+          "commission": 0.001996,
+          "liquidity": "MAKER",
+          "px": 99.8,
+          "qty": 0.1,
+          "role": "ENT",
+          "side": "BUY",
+          "ts_ms": 1797724920000,
+          "type": "LIMIT"
+        },
+        {
+          "commission": 0.0054065,
+          "liquidity": "TAKER",
+          "px": 98.3,
+          "qty": 0.1,
+          "role": "SL",
+          "side": "SELL",
+          "ts_ms": 1797724980000,
+          "type": "STOP_MARKET"
+        }
+      ],
+      "nautilus_summary": {
+        "account.BYBIT.balance.USDT.free": "99999.84259750 USDT",
+        "account.BYBIT.balance.USDT.locked": "0.00000000 USDT",
+        "account.BYBIT.balance.USDT.total": "99999.84259750 USDT",
+        "account.BYBIT.base_currency": "USDT",
+        "account.BYBIT.event_count": "9",
+        "account.BYBIT.id": "BYBIT-001",
+        "account.BYBIT.type": "MARGIN",
+        "iterations": "4",
+        "orders.closed": "4",
+        "orders.emulated": "0",
+        "orders.inflight": "0",
+        "orders.open": "0",
+        "orders.total": "4",
+        "positions.closed": "1",
+        "positions.open": "0",
+        "positions.snapshots": "0",
+        "positions.total": "1",
+        "positions.total_with_snapshots": "1",
+        "total_events": "12",
+        "venues.total": "1"
+      },
+      "note": "stop-market SL",
+      "pass": true,
+      "qty": 0.1
+    },
+    "v5_tp1_then_original_sl_long": {
+      "checks": {
+        "entry_maker_price": true,
+        "exit_fees_liquidity_match": true,
+        "exit_prices_qtys_match": true,
+        "exit_roles": true,
+        "fill_count": true,
+        "net_pnl_matches_reference": true,
+        "position_closed": true
+      },
+      "comparison": {
+        "actual_net": -0.04539255000418052,
+        "checks": {
+          "entry_maker_price": true,
+          "exit_fees_liquidity_match": true,
+          "exit_prices_qtys_match": true,
+          "exit_roles": true,
+          "fill_count": true,
+          "net_pnl_matches_reference": true,
+          "position_closed": true
+        },
+        "expected_net": -0.04539254999999991,
+        "pass": true,
+        "reference": {
+          "entry_px": 99.8,
+          "entry_ts_ms": 1797724920000,
+          "exit_reason": "TP1_STOP_LOSS",
+          "exit_ts_ms": 1797725040000,
+          "fee_r": 0.042616999999999995,
+          "filled": true,
+          "funding_r": 0.0,
+          "gross_r": -0.25999999999999934,
+          "net_r": -0.3026169999999993
+        }
+      },
+      "direction": 1,
+      "levels": {
+        "entry": 99.8,
+        "qty": 0.1,
+        "qty_tp1": 0.03,
+        "qty_tp2": 0.07,
+        "sl": 98.3,
+        "sl_dist": 1.5,
+        "tp1": 102.0,
+        "tp2": 102.8
+      },
+      "nautilus_fills": [
+        {
+          "commission": 0.001996,
+          "liquidity": "MAKER",
+          "px": 99.8,
+          "qty": 0.1,
+          "role": "ENT",
+          "side": "BUY",
+          "ts_ms": 1797724920000,
+          "type": "LIMIT"
+        },
+        {
+          "commission": 0.000612,
+          "liquidity": "MAKER",
+          "px": 102.0,
+          "qty": 0.03,
+          "role": "TP1",
+          "side": "SELL",
+          "ts_ms": 1797724980000,
+          "type": "LIMIT"
+        },
+        {
+          "commission": 0.00378455,
+          "liquidity": "TAKER",
+          "px": 98.3,
+          "qty": 0.07,
+          "role": "SL2",
+          "side": "SELL",
+          "ts_ms": 1797725040000,
+          "type": "STOP_MARKET"
+        }
+      ],
+      "nautilus_summary": {
+        "account.BYBIT.balance.USDT.free": "99999.95460745 USDT",
+        "account.BYBIT.balance.USDT.locked": "0.00000000 USDT",
+        "account.BYBIT.balance.USDT.total": "99999.95460745 USDT",
+        "account.BYBIT.base_currency": "USDT",
+        "account.BYBIT.event_count": "12",
+        "account.BYBIT.id": "BYBIT-001",
+        "account.BYBIT.type": "MARGIN",
+        "iterations": "5",
+        "orders.closed": "5",
+        "orders.emulated": "0",
+        "orders.inflight": "0",
+        "orders.open": "0",
+        "orders.total": "5",
+        "positions.closed": "1",
+        "positions.open": "0",
+        "positions.snapshots": "0",
+        "positions.total": "1",
+        "positions.total_with_snapshots": "1",
+        "total_events": "16",
+        "venues.total": "1"
+      },
+      "note": "TP1 filled without beyond -> fallback unarmed; original SL 70% fills",
+      "pass": true,
+      "qty": 0.1
+    },
+    "v5_tp1_tp2_long": {
+      "checks": {
+        "entry_maker_price": true,
+        "exit_fees_liquidity_match": true,
+        "exit_prices_qtys_match": true,
+        "exit_roles": true,
+        "fill_count": true,
+        "net_pnl_matches_reference": true,
+        "position_closed": true
+      },
+      "comparison": {
+        "actual_net": 0.2694342000031611,
+        "checks": {
+          "entry_maker_price": true,
+          "exit_fees_liquidity_match": true,
+          "exit_prices_qtys_match": true,
+          "exit_roles": true,
+          "fill_count": true,
+          "net_pnl_matches_reference": true,
+          "position_closed": true
+        },
+        "expected_net": 0.26943420000000007,
+        "pass": true,
+        "reference": {
+          "entry_px": 99.8,
+          "entry_ts_ms": 1797724920000,
+          "exit_reason": "TP1_TP2",
+          "exit_ts_ms": 1797724980000,
+          "fee_r": 0.043772000000000005,
+          "filled": true,
+          "funding_r": 0.0,
+          "gross_r": 1.8400000000000005,
+          "net_r": 1.7962280000000004
+        }
+      },
+      "direction": 1,
+      "levels": {
+        "entry": 99.8,
+        "qty": 0.1,
+        "qty_tp1": 0.03,
+        "qty_tp2": 0.07,
+        "sl": 98.3,
+        "sl_dist": 1.5,
+        "tp1": 102.0,
+        "tp2": 102.8
+      },
+      "nautilus_fills": [
+        {
+          "commission": 0.001996,
+          "liquidity": "MAKER",
+          "px": 99.8,
+          "qty": 0.1,
+          "role": "ENT",
+          "side": "BUY",
+          "ts_ms": 1797724920000,
+          "type": "LIMIT"
+        },
+        {
+          "commission": 0.000612,
+          "liquidity": "MAKER",
+          "px": 102.0,
+          "qty": 0.03,
+          "role": "TP1",
+          "side": "SELL",
+          "ts_ms": 1797724980000,
+          "type": "LIMIT"
+        },
+        {
+          "commission": 0.0039578,
+          "liquidity": "TAKER",
+          "px": 102.8,
+          "qty": 0.07,
+          "role": "?",
+          "side": "SELL",
+          "ts_ms": 1797724980000,
+          "type": "MARKET_IF_TOUCHED"
+        }
+      ],
+      "nautilus_summary": {
+        "account.BYBIT.balance.USDT.free": "100000.26943420 USDT",
+        "account.BYBIT.balance.USDT.locked": "0.00000000 USDT",
+        "account.BYBIT.balance.USDT.total": "100000.26943420 USDT",
+        "account.BYBIT.base_currency": "USDT",
+        "account.BYBIT.event_count": "10",
+        "account.BYBIT.id": "BYBIT-001",
+        "account.BYBIT.type": "MARGIN",
+        "iterations": "5",
+        "orders.closed": "6",
+        "orders.emulated": "0",
+        "orders.inflight": "0",
+        "orders.open": "0",
+        "orders.total": "6",
+        "positions.closed": "1",
+        "positions.open": "0",
+        "positions.snapshots": "0",
+        "positions.total": "1",
+        "positions.total_with_snapshots": "1",
+        "total_events": "17",
+        "venues.total": "1"
+      },
+      "note": "same 1m bar TP1 maker + TP2 market-if-touched taker",
+      "pass": true,
+      "qty": 0.1
+    },
+    "v5_tp1_tp2_short": {
+      "checks": {
+        "entry_maker_price": true,
+        "exit_fees_liquidity_match": true,
+        "exit_prices_qtys_match": true,
+        "exit_roles": true,
+        "fill_count": true,
+        "net_pnl_matches_reference": true,
+        "position_closed": true
+      },
+      "comparison": {
+        "actual_net": 0.269665800005896,
+        "checks": {
+          "entry_maker_price": true,
+          "exit_fees_liquidity_match": true,
+          "exit_prices_qtys_match": true,
+          "exit_roles": true,
+          "fill_count": true,
+          "net_pnl_matches_reference": true,
+          "position_closed": true
+        },
+        "expected_net": 0.2696658000000001,
+        "pass": true,
+        "reference": {
+          "entry_px": 100.2,
+          "entry_ts_ms": 1797724860000,
+          "exit_reason": "TP1_TP2",
+          "exit_ts_ms": 1797724980000,
+          "fee_r": 0.042227999999999995,
+          "filled": true,
+          "funding_r": 0.0,
+          "gross_r": 1.8400000000000005,
+          "net_r": 1.7977720000000004
+        }
+      },
+      "direction": -1,
+      "levels": {
+        "entry": 100.2,
+        "qty": 0.1,
+        "qty_tp1": 0.03,
+        "qty_tp2": 0.07,
+        "sl": 101.7,
+        "sl_dist": 1.5,
+        "tp1": 98.0,
+        "tp2": 97.2
+      },
+      "nautilus_fills": [
+        {
+          "commission": 0.002004,
+          "liquidity": "MAKER",
+          "px": 100.2,
+          "qty": 0.1,
+          "role": "ENT",
+          "side": "SELL",
+          "ts_ms": 1797724920000,
+          "type": "LIMIT"
+        },
+        {
+          "commission": 0.000588,
+          "liquidity": "MAKER",
+          "px": 98.0,
+          "qty": 0.03,
+          "role": "TP1",
+          "side": "BUY",
+          "ts_ms": 1797724980000,
+          "type": "LIMIT"
+        },
+        {
+          "commission": 0.0037422,
+          "liquidity": "TAKER",
+          "px": 97.2,
+          "qty": 0.07,
+          "role": "?",
+          "side": "BUY",
+          "ts_ms": 1797724980000,
+          "type": "MARKET_IF_TOUCHED"
+        }
+      ],
+      "nautilus_summary": {
+        "account.BYBIT.balance.USDT.free": "100000.26966580 USDT",
+        "account.BYBIT.balance.USDT.locked": "0.00000000 USDT",
+        "account.BYBIT.balance.USDT.total": "100000.26966580 USDT",
+        "account.BYBIT.base_currency": "USDT",
+        "account.BYBIT.event_count": "10",
+        "account.BYBIT.id": "BYBIT-001",
+        "account.BYBIT.type": "MARGIN",
+        "iterations": "4",
+        "orders.closed": "6",
+        "orders.emulated": "0",
+        "orders.inflight": "0",
+        "orders.open": "0",
+        "orders.total": "6",
+        "positions.closed": "1",
+        "positions.open": "0",
+        "positions.snapshots": "0",
+        "positions.total": "1",
+        "positions.total_with_snapshots": "1",
+        "total_events": "17",
+        "venues.total": "1"
+      },
+      "note": "short TP1 limit + TP2 market-if-touched",
+      "pass": true,
+      "qty": 0.1
+    }
+  },
+  "generated_utc": "2026-12-26T18:27:51.329700+00:00",
+  "nautilus_version": "2.0.0rc12",
+  "pass": true,
+  "python": "3.14.4",
+  "schema": "smc.e2e.nautilus_v5_parity.v1",
+  "scope": "Nautilus v2 BacktestEngine V5 exit-machine parity against 1m label reference"
+}
