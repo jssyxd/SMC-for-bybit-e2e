@@ -1,0 +1,171 @@
+# SMC_v4 → Bybit E2E configuration (3 symbols, 15m, linear perpetuals)
+#
+#   python -m smc_e2e audit-data --config configs/e2e_bybit.yaml
+#   python -m smc_e2e e2e --config configs/e2e_bybit.yaml --out reports/e2e/bybit_v1
+#
+# Data: governed Bybit lake (OHLCV 15m/1h/4h) + Bybit funding (built by
+# database/02_pipeline_engine/bybit_kline_pipeline/ingest_bybit_ohlcv.py and
+# extended by refresh_bybit_data.py; the on-disk manifest/audit are stale, so
+# `audit-data` re-validates the parquet/funding files directly on every run).
+# Costs: Bybit linear perp maker 2.0 bps / taker 5.5 bps per side (demo CSV verified).
+name: smc_v4_bybit_e2e
+version: "0.1.0"
+
+universe:
+  symbols: [BTCUSDT, ETHUSDT, BNBUSDT]     # 4 -> 3 assets (SOL dropped)
+  venue: BYBIT
+  product: LINEAR
+  timeframe: 15m
+  higher_timeframes: [1h, 4h]
+  instrument_ids:
+    BTCUSDT: BTCUSDT-LINEAR.BYBIT
+    ETHUSDT: ETHUSDT-LINEAR.BYBIT
+    BNBUSDT: BNBUSDT-LINEAR.BYBIT
+
+data:
+  # Signal timeframe is 15m (universe.timeframe). Execution path uses 1m OHLCV
+  # + 1m mark staging (research backfill; never holdout). Set execution_timeframe
+  # to 15m for the legacy bar path if 1m staging is absent.
+  root: /home/da/iflow/database/03_governed_lake/v2_parquet_lake/crypto/bybit_perpetuals
+  funding_root: /home/da/iflow/rdagent-crypto-SMC/SMC_v4/data_staging/bybit_funding
+  execution_timeframe: 1m
+  execution_root: /home/da/iflow/rdagent-crypto-SMC/SMC_v4/data_staging/bybit_1m
+  mark_root: /home/da/iflow/rdagent-crypto-SMC/SMC_v4/data_staging/bybit_mark
+  warmup_bars: 120
+  validate: true
+
+costs:
+  maker_fee_rate: 0.0002      # entry limit + TP1 limit (maker)
+  taker_fee_rate: 0.00055     # market exits (SL / TP2 / TP1 fallback)
+  taker_slippage_bps: 0.0
+  include_funding: true
+  funding_interval_hours: 8
+
+strategy:
+  name: smc_v4
+  # baseline_id is provenance only; u_max/c_max are NOT frozen by it. They are
+  # per-fold retrainable gate params selected in the training window.
+  baseline_id: v4_log_run
+  # Frozen geometry (configs/frozen_params.json + SMC v5 exit semantics)
+  ema_fast: 20
+  ema_slow: 50
+  ema_trend: 96
+  atr_fast: 14
+  atr_slow: 50
+  atr_ratio_min: 0.45
+  atr_ratio_max: 2.0
+  vol_sma: 20
+  vol_spike: 1.30
+  clv_threshold: 0.35
+  body_ratio_min: 0.30
+  pullback_mult: 0.50
+  entry_offset_atr: 0.20
+  sl_atr_mult: 1.5
+  sl_floor_pct: 0.005
+  tp1_r: 1.5
+  tp2_r: 2.0
+  # V5: TP1 1.5R limit maker 30%; TP2 2.0R market taker 70%; SL market;
+  # first pullback after trading beyond TP1 (without TP2) closes remaining 70%
+  # at TP1 (fallback, taker). Original SL stays; no breakeven move.
+  tp1_fraction: 0.30
+  tp1_fallback: true
+  # Non-frozen gate defaults (per-fold selection overrides via gate_tuning).
+  u_max: 0.35
+  c_max: 0.40
+  max_belief_min: 0.50
+  min_score:
+    BTCUSDT: 60.0
+    ETHUSDT: 60.0
+    BNBUSDT: 60.0
+  max_pending_bars: 3
+
+walkforward:
+  # Monthly rolling slices: 18m train + 3m val + 1m test; start 2022-04
+  # gives first OOS test month 2024-01 whose T-730d lookback (2022-01-01) is
+  # fully covered by the 2021-12-21 research data start.
+  start: "2022-04-01"
+  end: "2026-12-24"       # exclusive; latest 15m close 2026-12-23 20:45 UTC
+  train_months: 18
+  val_months: 3
+  test_months: 1
+  step_months: 1
+  purge_bars: 4           # 1 hour at 15m; plus label maturity enforced
+  embargo_bars: 4
+  min_train_samples: 200
+  min_val_trades: 20
+  max_folds: 0            # 0 = all folds
+  label_max_hold_bars: 0  # 0 = follow trade to SL/TP (no timeout)
+
+model:
+  enabled: true
+  type: lightgbm_meta_label
+  target: win
+  num_leaves: 15
+  max_depth: 4
+  learning_rate: 0.05
+  n_estimators: 150
+  min_child_samples: 50
+  subsample: 0.8
+  colsample_bytree: 0.8
+  reg_lambda: 1.0
+  threshold_grid: [0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70]
+  min_val_trades: 20
+  threshold_metric: net_expectancy
+  seed: 0
+  num_threads: 1
+
+gate_tuning:
+  # PROTECTED BLOCK (must remain exactly compatible with governance policy v1).
+  # u_max / c_max are non-frozen: selected per monthly fold from training-only
+  # nested IS/OOS windows (matured labels; test never used).
+  enabled: true
+  selection_split: train
+  u_max_grid: [0.20, 0.25, 0.30, 0.35, 0.40, 0.45]
+  c_max_grid: [0.15, 0.20, 0.25, 0.30, 0.35]
+  min_trades: 20
+  objective: net_lcb
+  lcb_z: 1.96
+
+selection_validation:
+  # Monthly nested validation for u_max/c_max. Separate from protected
+  # gate_tuning; all windows end before T-2d (recent 2 days never trained on).
+  enabled: true
+  exclude_recent_days: 2
+  window1_start_days: 32
+  window1_end_days: 2
+  window1_weight: 1.0
+  window2_start_days: 93
+  window2_end_days: 33
+  window2_weight: 0.5
+  window3_start_days: 730
+  window3_end_days: 2
+  window3_weight: 0.2
+  is_end_day: 15           # UTC day 1..15 = IS; day 16..end = OOS
+  pbo_blocks: 8
+  pbo_max_combinations: 2000
+  seed: 0
+
+risk:
+  risk_pct: 0.01
+  pool_margin: 0.90
+  leverage: 3.0
+  max_concurrent_positions: 3      # intentional for 3 symbols (v4 files used 4)
+  max_loss_streak: 3
+  cooldown_bars: 48                # 12h
+  initial_equity: 100000.0
+  daily_loss_limit_pct: 0.03
+  kill_switch_drawdown_pct: 0.20
+  enable_daily_loss_limit: false
+  enable_kill_switch: false
+
+gates:
+  min_oos_trades: 100
+  min_net_expectancy: 0.0
+  min_profit_factor: 1.2
+  max_drawdown_pct: 0.20
+  min_bootstrap_lcb: 0.0
+  min_month_cluster_lcb: 0.0
+  min_positive_fold_ratio: 0.5
+  min_sharpe: 0.0
+  require_positive_net: true
+  require_funding_coverage: true

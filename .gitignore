@@ -1,0 +1,29 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+logs/
+*.log
+*.log.gz
+data/raw/
+*.parquet
+*.zip
+reports/trades_detail_*.csv
+reports/roundtrips_*.csv
+reports/compare_*.csv
+!reports/compare_summary.csv
+.DS_Store
+Thumbs.db
+OKX and VPS api.txt
+dashboard/snapshot.env
+dashboard/.vercel
+.vercel
+vercel env.txt
+
+# E2E run artifacts: keep reports/markdown, ignore bulky models/trades
+reports/e2e/*/models/
+reports/e2e/*/registry/
+reports/e2e/*/trades_*.csv
+data_staging/
